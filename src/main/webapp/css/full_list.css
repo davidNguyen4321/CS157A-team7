@@ -1,0 +1,93 @@
+.full-list-page {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+.full-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.reviews-grid,
+.recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.review-card-link,
+.recipe-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.full-review-card,
+.full-recipe-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    background: #fffdf9;
+    border: 1px solid #dccfbe;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.review-card-link:hover .full-review-card,
+.recipe-card-link:hover .full-recipe-card {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.full-review-image,
+.full-recipe-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.full-review-title,
+.full-recipe-title {
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+
+.full-review-description,
+.full-recipe-description {
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.full-review-footer,
+.full-recipe-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #dccfbe;
+    color: var(--muted-foreground);
+}
+
+@media (max-width: 900px) {
+    .reviews-grid,
+    .recipes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .reviews-grid,
+    .recipes-grid {
+        grid-template-columns: 1fr;
+    }
+}

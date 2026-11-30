@@ -145,11 +145,10 @@ int recipeId;
                 <%
                 }
                 %>
-	            <button class="recipe-button"
-	                    type="button"
-	                    onclick="alert('Review creation will be available soon!')">
-	                Leave a Review
-	            </button>
+	            <a class="recipe-button"
+				   href="${pageContext.request.contextPath}/create_review.jsp?recipeId=<%=recipeId%>">
+				    Leave a Review
+				</a>
 			</section>
 			<script>
 	       		let engagement = document.getElementById("recipe-engagement");
