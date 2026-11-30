@@ -8,8 +8,6 @@
 <%@ page import="util.WebUtils" %>
 
 <%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.PreparedStatement" %>
-<%@ page import="java.sql.SQLException" %>
 
 <%@ include file="/WEB-INF/fragments/auth_check.jspf" %>
 <%@ include file="/WEB-INF/fragments/auth_fetch.jspf" %>
@@ -24,103 +22,22 @@
         return;
     }
 
-    int sessionUserId = (Integer) session.getAttribute("userId");
+    int sessionUserId =
+        (Integer) session.getAttribute("userId");
 
-    Connection con = DbAccess.getConnection();
+    Connection dbConnection =
+        DbAccess.getConnection();
 
-    Recipe recipe = RecipeDAO.findById(
-        recipeId,
-        con,
-        sessionUserId
-    );
+    Recipe recipe =
+        RecipeDAO.findById(
+            recipeId,
+            dbConnection,
+            sessionUserId
+        );
 
     if (recipe == null) {
         response.sendError(404, "Recipe not found.");
         return;
-    }
-
-    String errorMessage = null;
-
-    if ("POST".equalsIgnoreCase(request.getMethod())) {
-
-        String reviewName =
-            request.getParameter("reviewName");
-
-        String reviewDescription =
-            request.getParameter("reviewDescription");
-
-        String ratingText =
-            request.getParameter("rating");
-
-        int rating = 0;
-
-        try {
-            rating = Integer.parseInt(ratingText);
-        } catch (Exception e) {
-            errorMessage = "Please choose a rating.";
-        }
-
-        if (errorMessage == null &&
-            (reviewName == null ||
-             reviewName.trim().isEmpty())) {
-
-            errorMessage = "Please enter a review title.";
-        }
-
-        if (errorMessage == null &&
-            (reviewDescription == null ||
-             reviewDescription.trim().isEmpty())) {
-
-            errorMessage = "Please enter a review.";
-        }
-
-        if (errorMessage == null &&
-            (rating < 1 || rating > 5)) {
-
-            errorMessage = "Rating must be between 1 and 5.";
-        }
-
-        if (errorMessage == null) {
-
-            String insertSql =
-                "INSERT INTO REVIEWS " +
-                "(REVIEW_NAME, REVIEW_DESCRIPTION, RATING, " +
-                "RECIPE_ID, REVIEWER_ID) " +
-                "VALUES (?, ?, ?, ?, ?)";
-
-            try (PreparedStatement ps =
-                     con.prepareStatement(insertSql)) {
-
-                ps.setString(1, reviewName.trim());
-                ps.setString(2, reviewDescription.trim());
-                ps.setInt(3, rating);
-                ps.setInt(4, recipeId);
-                ps.setInt(5, sessionUserId);
-
-                ps.executeUpdate();
-
-                response.sendRedirect(
-                    request.getContextPath()
-                    + "/recipe.jsp?recipeId="
-                    + recipeId
-                );
-
-                return;
-
-            } catch (SQLException e) {
-
-                if (e.getMessage() != null &&
-                    e.getMessage().toLowerCase()
-                        .contains("duplicate")) {
-
-                    errorMessage =
-                        "You have already reviewed this recipe.";
-                } else {
-                    errorMessage =
-                        "Unable to create review.";
-                }
-            }
-        }
     }
 %>
 
@@ -142,7 +59,7 @@
     <style>
         .review-form-page {
             max-width: 700px;
-            margin: 3rem auto;
+            margin: 2rem auto;
             padding: 2rem 1.5rem 4rem;
         }
 
@@ -189,10 +106,8 @@
 
         .review-submit-button,
         .review-cancel-button {
-            display: inline-block;
             padding: 0.8rem 1.2rem;
             border-radius: 6px;
-            text-decoration: none;
             font-size: 1rem;
             cursor: pointer;
         }
@@ -204,12 +119,14 @@
         }
 
         .review-cancel-button {
-            border: 1px solid var(--border);
             color: inherit;
             background: white;
+            border: 1px solid var(--border);
+            text-decoration: none;
         }
 
         .review-error {
+            display: none;
             color: #b42318;
             background: #fef3f2;
             border: 1px solid #fecdca;
@@ -232,14 +149,9 @@
             Review <%= WebUtils.esc(recipe.name) %>
         </h1>
 
-        <% if (errorMessage != null) { %>
-            <div class="review-error">
-                <%= WebUtils.esc(errorMessage) %>
-            </div>
-        <% } %>
+        <div id="errorMessage" class="review-error"></div>
 
-        <form method="post"
-              action="${pageContext.request.contextPath}/leave_review.jsp?recipeId=<%=recipeId%>">
+        <form id="reviewForm">
 
             <label for="reviewName">
                 Review title
@@ -247,21 +159,14 @@
 
             <input type="text"
                    id="reviewName"
-                   name="reviewName"
                    maxlength="100"
-                   required
-                   value="<%= request.getParameter("reviewName") == null
-                        ? ""
-                        : WebUtils.esc(request.getParameter("reviewName")) %>">
+                   required>
 
             <label for="rating">
                 Rating
             </label>
 
-            <select id="rating"
-                    name="rating"
-                    required>
-
+            <select id="rating" required>
                 <option value="">Choose a rating</option>
                 <option value="1">1/5</option>
                 <option value="2">2/5</option>
@@ -275,11 +180,8 @@
             </label>
 
             <textarea id="reviewDescription"
-                      name="reviewDescription"
                       maxlength="2000"
-                      required><%= request.getParameter("reviewDescription") == null
-                        ? ""
-                        : WebUtils.esc(request.getParameter("reviewDescription")) %></textarea>
+                      required></textarea>
 
             <div class="review-form-buttons">
 
@@ -296,10 +198,55 @@
             </div>
 
         </form>
-
     </div>
-
 </main>
+
+<script>
+    const reviewForm =
+        document.getElementById("reviewForm");
+
+    const errorMessage =
+        document.getElementById("errorMessage");
+
+    reviewForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        errorMessage.style.display = "none";
+
+        const requestBody = {
+            recipeId: <%=recipeId%>,
+            name: document.getElementById("reviewName").value,
+            description: document.getElementById("reviewDescription").value,
+            rating: Number(document.getElementById("rating").value)
+        };
+
+        try {
+            const response = await authFetch(
+                "${pageContext.request.contextPath}/Reviews/Create",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type":
+                            "application/json; charset=UTF-8",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(requestBody)
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Review could not be created.");
+            }
+
+            window.location.href =
+                "${pageContext.request.contextPath}/recipe.jsp?recipeId=<%=recipeId%>";
+
+        } catch (error) {
+            errorMessage.textContent = error.message;
+            errorMessage.style.display = "block";
+        }
+    });
+</script>
 
 </body>
 </html>
