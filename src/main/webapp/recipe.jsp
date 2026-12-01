@@ -12,6 +12,7 @@
 <%@ page import="java.util.logging.Level" %>
 
 <%@ include file="/WEB-INF/fragments/auth_check.jspf" %>
+<%@ include file="/WEB-INF/fragments/review_card_maker.jspf" %>
 <%@ include file="/WEB-INF/fragments/recipe_card_maker.jspf" %>
 
 <%
@@ -258,76 +259,55 @@ int recipeId;
 	</script>
 
     <section class="recipe-section">
-        <h2>Reviews</h2>
+        <div class="section-header-row">
+            <h2>Reviews</h2>
+
+            <%
+            if (!reviews.isEmpty()) {
+            %>
+                <a class="see-all-link"
+                   href="${pageContext.request.contextPath}/recipe_reviews.jsp?recipeId=<%=recipeId%>">
+                    See all <span class="see-all-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+            <%
+            }
+            %>
+        </div>
 
         <%
         if (reviews.isEmpty()) {
         %>
             <p>No reviews yet.</p>
         <%
+        } else {
+        %>
+            <div id="recipeReviewsContainer" class="recipe-reviews-list"></div>
+            <%
+            for (ReviewItem review : reviews) {
+            %>
+                <script>
+                    addReviewCard(
+                        "recipeReviewsContainer",
+                        <%=recipeId%>,
+                        "<%=WebUtils.escJS(review.name)%>",
+                        null,
+                        "<%=WebUtils.escJS(review.description)%>",
+                        <%=review.rating%>,
+                        <%=review.reviewImagePath != null ? "\"" + WebUtils.escJS(review.reviewImagePath) + "\"" : "null"%>,
+                        "<%=WebUtils.escJS(review.timeAgo)%>",
+                        <%=review.reviewerId%>,
+                        <%=review.reviewerName != null ? "\"" + WebUtils.escJS(review.reviewerName) + "\"" : "null"%>,
+                        <%=review.reviewerImagePath != null ? "\"" + WebUtils.escJS(review.reviewerImagePath) + "\"" : "null"%>,
+                        true,
+                        "${pageContext.request.contextPath}"
+                    );
+                </script>
+            <%
+            }
+            %>
+        <%
         }
         %>
-
-		<%
-        	for (ReviewItem review : reviews) {
-        %>
-            <div class="review-card">
-            	<div class="review-header">
-				    <strong class="review-name" style="font-size: 25px;"><%=WebUtils.esc(review.name) %></strong>
-				
-				    <div class="review-subheader">
-				        <%
-				        String reviewerImage = review.reviewerImagePath;
-				        if (reviewerImage == null || reviewerImage.isEmpty()) {
-				            reviewerImage = "/images/users/user-placeholder.png";
-				        }
-				        %>
-				        <img class="reviewer-image"
-				             src="${pageContext.request.contextPath}<%= WebUtils.esc(reviewerImage) %>"
-				             alt="Reviewer">
-				             
-				        <div class="review-meta">
-				            <div class="review-author-line">
-				                <%
-				                if (review.reviewerName != null) {
-				                %>
-				                    <a href="profile.jsp?id=<%=review.reviewerId%>" class="author-link">
-				                        <%=WebUtils.esc(review.reviewerName)%>
-				                    </a>
-				                <%
-				                } else {
-				                %>
-				                    <strong class="author-link">Anonymous</strong>
-				                <%
-				                }
-				                %>
-				            </div>
-				            <div class="review-author-line">
-				                <span class="rating">
-				                    <%=review.rating %>/5
-				                    <span class="stars"
-				                        style="--rating: <%=review.rating %>;"
-				                        aria-label="<%=review.rating %> out of 5 stars"></span>
-				                </span>
-				                <span class="review-date">
-				                	<%=WebUtils.esc(review.timeAgo)%>
-				                </span>
-				            </div>
-				        </div>
-				    </div>
-				</div>
-				<% if (review.reviewImagePath != null && !review.reviewImagePath.trim().isEmpty()) { %>
-				    <div class="review-image-wrapper">
-				        <img class="review-attached-image" 
-				             src="${pageContext.request.contextPath}<%= WebUtils.esc(review.reviewImagePath) %>" 
-				             alt="Review photo from <%= review.reviewerName == null ? "Anonymous" : WebUtils.esc(review.reviewerName) %>">
-				    </div>
-				<% } %>
-                <p class="review-text">
-                    <%= WebUtils.esc(review.description) %>
-                </p>
-            </div>
-        <% } %>
     </section>
 
 </main>

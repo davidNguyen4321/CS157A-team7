@@ -26,11 +26,15 @@ async function addReviewCard(containerId, recipeId, recipeName, recipeImagePath,
         window.location.href = "recipe.jsp?recipeId=" + recipeId;
     };
 
-    const reviewThumb = createElementWithClass("div", "review-thumb");
-    const thumbImage = createElementWithClass("img");
-    thumbImage.src = contextPath + reviewImage;
-    thumbImage.alt = "Review";
-    reviewThumb.appendChild(thumbImage);
+    const hasReviewImage = reviewImagePath && reviewImagePath.trim() !== "";
+    let reviewThumb = null;
+    if (hasReviewImage) {
+        reviewThumb = createElementWithClass("div", "review-thumb");
+        const thumbImage = createElementWithClass("img");
+        thumbImage.src = contextPath + reviewImagePath;
+        thumbImage.alt = "Review photo";
+        reviewThumb.appendChild(thumbImage);
+    }
 
     const reviewBody = createElementWithClass("div", "review-body");
     const titleP = createElementWithClass("p", "review-title", recipeName);
@@ -77,7 +81,9 @@ async function addReviewCard(containerId, recipeId, recipeName, recipeImagePath,
     reviewBody.appendChild(textP);
     reviewBody.appendChild(reviewFooter);
     
-    reviewCard.appendChild(reviewThumb);
+    if (reviewThumb) {
+        reviewCard.appendChild(reviewThumb);
+    }
     reviewCard.appendChild(reviewBody);
     
     container.appendChild(reviewCard);

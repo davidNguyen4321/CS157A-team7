@@ -12,10 +12,34 @@
 }
 
 .reviews-grid,
-.recipes-grid {
+.recipes-grid,
+.profile-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
+    align-items: start;
+}
+
+.profile-grid .search-recipe-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    .reviews-grid,
+    .recipes-grid,
+    .profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .reviews-grid,
+    .recipes-grid,
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .review-card-link,
@@ -76,18 +100,4 @@
     padding-top: 14px;
     border-top: 1px solid #dccfbe;
     color: var(--muted-foreground);
-}
-
-@media (max-width: 900px) {
-    .reviews-grid,
-    .recipes-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
-    .reviews-grid,
-    .recipes-grid {
-        grid-template-columns: 1fr;
-    }
 }

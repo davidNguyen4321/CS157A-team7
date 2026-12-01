@@ -122,12 +122,6 @@ int profileId;
         	    anyReview = true;
 				
         	    String recipeId = rs.getString("RECIPE_ID");
-        	    
-        	    String recipeImage = rs.getString("RECIPE_IMAGE_PATH");
-
-        	    if (recipeImage == null || recipeImage.isEmpty()) {
-        	        recipeImage = "/images/recipes/recipe-placeholder.jpg";
-        	    }
 
         	    String reviewImage = rs.getString("REVIEW_IMAGE_PATH");
 
@@ -150,34 +144,34 @@ int profileId;
         	<a class="review-card-link"
 			   href="${pageContext.request.contextPath}/recipe.jsp?recipeId=<%=recipeId%>">
 			
-			    <article class="full-review-card">
+			    <div class="full-review-card">
 			
-			        <img class="full-review-image"
-			             src="${pageContext.request.contextPath}<%= WebUtils.esc(recipeImage) %>"
-			             alt="Recipe image">
+			        <% if (reviewImage != null && !reviewImage.trim().isEmpty()) { %>
+			            <img class="full-review-image"
+			                 src="${pageContext.request.contextPath}<%= WebUtils.esc(reviewImage) %>"
+			                 alt="Review photo">
+			        <% } %>
 			
 			        <h2 class="full-review-title">
 			            <%= WebUtils.esc(recipeName) %>
 			        </h2>
-			
-			        <div class="card-rating">
-			            <span class="stars"
-			                  style="--rating: <%= rs.getInt("RATING") %>;">
-			            </span>
-			
-			            <%= rs.getInt("RATING") %>/5
-			        </div>
 			
 			        <p class="full-review-description">
 			            <%= WebUtils.esc(reviewDescription) %>
 			        </p>
 			
 			        <div class="full-review-footer">
-			            <span>Review</span>
-			            <span><%= WebUtils.esc(formattedTime) %></span>
+			            <div class="card-rating">
+			                <span class="stars"
+			                      style="--rating: <%= rs.getInt("RATING") %>;"
+			                      aria-label="<%= rs.getInt("RATING") %> out of 5 stars">
+			                </span>
+			                <span><%= rs.getInt("RATING") %>/5</span>
+			            </div>
+			            <span class="review-date"><%= WebUtils.esc(formattedTime) %></span>
 			        </div>
 			
-			    </article>
+			    </div>
 
 			</a>
         	<%

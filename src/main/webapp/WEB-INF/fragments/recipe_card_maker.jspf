@@ -99,38 +99,40 @@
 				cardFooter.append(cardAuthor);
 			}
 			
+			let cardMetaRow = document.createElement("div");
+			cardMetaRow.classList.add("card-meta-row");
+
 			let reviewMeta = document.createElement("div");
 			reviewMeta.classList.add("review-meta");
 			if (reviewCount > 0) {
 				let ratings = document.createElement("span");
 				ratings.classList.add("card-rating");
-				ratings.textContent="Reviews: "+averageRating+"/5";
-				stars = document.createElement("span");
+				ratings.textContent = "Reviews: " + averageRating + "/5";
+				let stars = document.createElement("span");
 				stars.classList.add("stars");
 				stars.setAttribute("style", "--rating: " + averageRating);
 				stars.setAttribute("aria-label", averageRating + " out of 5 stars");
 				let reviews = document.createElement("span");
 				reviews.classList.add("card-rating");
-				reviews.textContent=" (" + reviewCount +")";
+				reviews.textContent = " (" + reviewCount + ")";
 				ratings.append(stars);
 				ratings.append(reviews);
 				reviewMeta.append(ratings);
 			}
-			cardFooter.append(reviewMeta);
-			
-			
+			cardMetaRow.append(reviewMeta);
+
 			let cardStats = document.createElement("div");
 			cardStats.classList.add("card-stats");
 			let isOwnRecipe = userId && Number(userId) === Number(sessionUserId);
 			if (isOwnRecipe) {
 				cardStats.append(createBookmarkCountLabel(bookmarkCount, "16"));
-			}
-			else {
+			} else {
 				let cardBookmark = document.createElement("button");
 				createNewBookmark(cardBookmark, recipeId, bookmarkCount, userBookmarked, "16");
 				cardStats.append(cardBookmark);
 			}
-			cardFooter.append(cardStats);
+			cardMetaRow.append(cardStats);
+			cardFooter.append(cardMetaRow);
 			
 			cardBody.append(cardFooter);
 			recipeCard.append(cardBody);
