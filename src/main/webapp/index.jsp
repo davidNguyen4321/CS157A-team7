@@ -375,13 +375,6 @@
 	                    	</h2>
 	                    <div id="AppliancesContainer" class="filter-panel-container">
 						</div>
-	                    <hr class="hrounded-divider" style="border-color:#1F1800; opacity:0.6;"> 
-						<h2 id="AppliancesToleranceDisplay" class="mini-text" style="color:#1F1800; font-size: 1rem;">
-							Recipe may need up to 0 appliances I don't have
-	                    </h2>
-						<div class="slidecontainer">
-						  <input id="AppliancesSlider" type="range" min="0" max="3" value="0" class="slider">
-						</div>
 	                    </div>
 	                    
 						<div id="AuthorsPanel" class="filter-panel">
@@ -429,15 +422,12 @@
 						addDropdownListener('AuthorsSearch', 'Author', 'AuthorsSearchContainer', 'AuthorsContainer', '${pageContext.request.contextPath}/Dropdown/Users?');
 						
 						const tolerances = new Map();
-						for (let key of ["Ingredient", "Appliance"]){
+						for (let key of ["Ingredient"]){
 							tolerances.set(key, "0");
 						}
 						
 						addSliderListener("IngredientsSlider", "IngredientsToleranceDisplay", "Ingredient",
 							    n => "Recipe may be missing up to " + n + " of my selected ingredients");
-
-						addSliderListener("AppliancesSlider", "AppliancesToleranceDisplay", "Appliance",
-						    n => "Recipe may need up to " + n + (n == 1 ? " appliance" : " appliances") + " I don't have");
 	
 						const options = new Map();
 						for (let key of ["Ai Generated Description", "Ai Generated Appliances", "Ai Generated Cuisines", "Ai Generated Dish Types", "Ai Generated Cooking Minutes", "Ai Generated Courses"]){

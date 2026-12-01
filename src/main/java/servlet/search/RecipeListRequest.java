@@ -37,9 +37,7 @@ public class RecipeListRequest {
 	        "Ingredient", "Appliance", "Author", "Cuisine", "Dish Type", "Dietary Restriction", "Course"
 	    });
             
-        ParamSecurity.validateParams("tolerances", this.tolerances, new String[] {
-            "Ingredient", "Appliance"
-        });
+        ParamSecurity.validateParams("tolerances", this.tolerances, new String[] {"Ingredient"});
             
         ParamSecurity.validateParams("ranges", this.ranges, new String[] {
             "Bookmarks", "Cooking Time", "Ratings", "Reviews"

@@ -647,9 +647,10 @@ nav.main-nav {
 .filter-panel-container {
   max-width: 100%;
   align-items: center;
+  align-content: flex-start;
   background-color: #FFF7D9;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1.5fr));
+  display: flex;
+  flex-wrap: wrap;
   padding: 5px;
   gap: 0.75rem;
 }
@@ -664,14 +665,21 @@ nav.main-nav {
 .mini-container {
   align-items: center;
   background-color: #FF8D1C;
+  width: fit-content;
   max-width: 100%;
   height: 40px;
   border-radius: 25px;
   gap: 0.75rem;
-  padding: 5px;
-  display: flex;
+  padding: 5px 12px 5px 5px;
+  display: inline-flex;
   flex-direction: row;
+  flex: 0 0 auto;
   cursor: pointer;
+}
+
+.mini-container .mini-text {
+  margin: 0;
+  white-space: nowrap;
 }
 
 .mini-container:hover {

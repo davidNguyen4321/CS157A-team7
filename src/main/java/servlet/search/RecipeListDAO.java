@@ -84,7 +84,7 @@ public class RecipeListDAO {
         addTimeCondition(sb, ranges.get("Cooking Time"));
         addIngredientCondition(sb, requestInfo.getIngredientMatches(), tolerances.get("Ingredient"));
         addDietaryCondition(sb, filterIdMap.get("Dietary Restriction"));
-        addApplianceCondition(sb, filterIdMap.get("Appliance"), tolerances.get("Appliance"));
+        addApplianceCondition(sb, filterIdMap.get("Appliance"));
         addCourseCondition(sb, filterIdMap.get("Course"));
         addDishTypeCondition(sb, filterIdMap.get("Dish Type"));
         addCuisineCondition(sb, filterIdMap.get("Cuisine"));
@@ -185,13 +185,13 @@ public class RecipeListDAO {
         }
     }
     
-    private void addApplianceCondition(SqlBuilder sb, Integer[] applianceIds, int applianceTolerance) {
+    private void addApplianceCondition(SqlBuilder sb, Integer[] applianceIds) {
     	if (applianceIds.length > 0) {
-    		sb.addString("AND (");
-    			sb.addString("SELECT COUNT(*) ")
+    		sb.addString("AND NOT EXISTS (");
+    			sb.addString("SELECT 1 ")
     			  .addString("FROM recipes_use_appliances rua ")
     			  .addString("WHERE rua.recipe_id = recipes.recipe_id AND appliance_id NOT IN (").addManyInts(applianceIds).addString(")");
-    		sb.addString(") <= ? ").addParam(applianceTolerance);
+    		sb.addString(") ");
     	}
     }
     
