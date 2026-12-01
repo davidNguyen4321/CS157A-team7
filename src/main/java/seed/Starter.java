@@ -84,7 +84,6 @@ public class Starter {
 		        CREATE TABLE IF NOT EXISTS appliances (
 		        	appliance_id INT PRIMARY KEY AUTO_INCREMENT,
 		        	appliance_name VARCHAR(100) NOT NULL UNIQUE,
-		        	appliance_image_path VARCHAR(500) NOT NULL,
 		        	appliance_description TEXT NOT NULL
 		        )
 		        """, // Not required in recipes, admin managed
@@ -92,7 +91,6 @@ public class Starter {
 		        CREATE TABLE IF NOT EXISTS ingredients (
 		            ingredient_id INT PRIMARY KEY AUTO_INCREMENT,
 		            ingredient_name VARCHAR(100) NOT NULL UNIQUE,
-		            ingredient_image_path VARCHAR(500) NOT NULL,
 		            ingredient_description TEXT NOT NULL,
 		         	base_ingredient_id INT NULL,
 		            FOREIGN KEY (base_ingredient_id) REFERENCES ingredients (ingredient_id) ON DELETE SET NULL

@@ -8,23 +8,19 @@ import servlet.security.ServletParamException;
 
 public class ManageDAO {
 
-    public int add(ManageConfig c, String name, String description, Connection db) {
-        SqlBuilder sb = new SqlBuilder();
-        sb.addString("INSERT INTO " + c.table() + " (" + c.nameCol() + ", " + c.descCol()
-                     + (c.imageCol() != null ? ", " + c.imageCol() : "") + ") VALUES (?, ?"
-                     + (c.imageCol() != null ? ", ?" : "") + ")")
-          .addParam(name).addParam(description);
-        if (c.imageCol() != null) sb.addParam(c.placeholderImage());
+	public int add(ManageConfig c, String name, String description, Connection db) {
+	    SqlBuilder sb = new SqlBuilder();
+	    sb.addString("INSERT INTO " + c.table() + " (" + c.nameCol() + ", " + c.descCol() + ") VALUES (?, ?)")
+	      .addParam(name).addParam(description);
 
-        try (PreparedStatement ps = sb.build(db)) {
-            ps.executeUpdate();
-            return 1;
-        } catch (SQLIntegrityConstraintViolationException dup) {
-            throw new ServletParamException(HttpServletResponse.SC_CONFLICT, c.table() + " name already exists");
-        } catch (SQLException e) {
-            throw new RuntimeException(c.table() + " add failed: " + e.getMessage(), e);
-        }
-    }
+	    try (PreparedStatement ps = sb.build(db)) {
+	        return ps.executeUpdate();
+	    } catch (SQLIntegrityConstraintViolationException dup) {
+	        throw new ServletParamException(HttpServletResponse.SC_CONFLICT, c.table() + " name already exists");
+	    } catch (SQLException e) {
+	        throw new RuntimeException(c.table() + " add failed: " + e.getMessage(), e);
+	    }
+	}
 
     public int delete(ManageConfig c, List<Integer> ids, Connection db) {
         SqlBuilder sb = new SqlBuilder();

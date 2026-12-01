@@ -33,8 +33,8 @@ public class RecipeSuggestGemini {
     public static RecipeSuggestResponse fill(RecipeSuggestRequest req, Connection db) throws Exception {
     	Set<String> f = req.getFields();
 
-    	Map<Integer, DropdownItem> ingredients = DAO.options("ingredients", "ingredient_id", "ingredient_name", "ingredient_image_path", db);
-    	Map<Integer, DropdownItem> appliances = f.contains("appliances") ? DAO.options("appliances", "appliance_id", "appliance_name", "appliance_image_path", db) : Map.of();
+    	Map<Integer, DropdownItem> ingredients = DAO.options("ingredients", "ingredient_id", "ingredient_name", null, db);
+    	Map<Integer, DropdownItem> appliances = f.contains("appliances") ? DAO.options("appliances", "appliance_id", "appliance_name", null, db) : Map.of();
     	Map<Integer, DropdownItem> cuisines   = f.contains("cuisines")   ? DAO.options("cuisines", "cuisine_id", "cuisine_name", null, db) : Map.of();
     	Map<Integer, DropdownItem> dishTypes  = f.contains("dishTypes")  ? DAO.options("dish_types", "dish_type_id", "dish_type_name", null, db) : Map.of();
 

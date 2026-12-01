@@ -17,14 +17,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 @WebServlet("/Manage/*")
 public class Manage extends HttpServlet {
 	private static final Map<String, ManageConfig> CONFIGS = Map.of(
-	    "/Ingredients", new ManageConfig("ingredients", "ingredient_id", "ingredient_name", "ingredient_description",
-	        "ingredient_image_path", "/images/ingredients/tomato.jpg"),
-	    "/Appliances", new ManageConfig("appliances", "appliance_id", "appliance_name", "appliance_description",
-	        "appliance_image_path", "/images/appliances/oven.jpg"),
-	    "/Cuisines", new ManageConfig("cuisines", "cuisine_id", "cuisine_name", "cuisine_description", null, null),
-	    "/DishTypes", new ManageConfig("dish_types", "dish_type_id", "dish_type_name", "dish_type_description", null, null),
-	    "/DietaryRestrictions", new ManageConfig("dietary_restrictions", "dietary_restriction_id",
-	    	    "dietary_restriction_name", "dietary_restriction_description", null, null)
+		"/Ingredients", new ManageConfig("ingredients", "ingredient_id", "ingredient_name", "ingredient_description"),
+		"/Appliances", new ManageConfig("appliances", "appliance_id", "appliance_name", "appliance_description"),
+		"/Cuisines", new ManageConfig("cuisines", "cuisine_id", "cuisine_name", "cuisine_description"),
+		"/DishTypes", new ManageConfig("dish_types", "dish_type_id", "dish_type_name", "dish_type_description"),
+		"/DietaryRestrictions", new ManageConfig("dietary_restrictions", "dietary_restriction_id", "dietary_restriction_name", "dietary_restriction_description")
 	);
 
     private final ManageDAO dao = new ManageDAO();

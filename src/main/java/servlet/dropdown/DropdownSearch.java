@@ -22,9 +22,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 @WebServlet("/Dropdown/*")
 public class DropdownSearch extends HttpServlet {
     private static final Map<String, DropdownConfig> CONFIGS = Map.of(
-	    "/Appliances",  		new DropdownConfig("appliances", "appliance_id", "appliance_name", "appliance_image_path", null),
+	    "/Appliances",  		new DropdownConfig("appliances", "appliance_id", "appliance_name", null, null),
 	    "/Cuisines",    		new DropdownConfig("cuisines", "cuisine_id", "cuisine_name", null, null),
-	    "/Ingredients", 		new DropdownConfig("ingredients", "ingredient_id", "ingredient_name", "ingredient_image_path", null),
+	    "/Ingredients", 		new DropdownConfig("ingredients", "ingredient_id", "ingredient_name", null, null),
 	    "/DishTypes",   		new DropdownConfig("dish_types", "dish_type_id", "dish_type_name", null, null),
 	    "/Users",       		new DropdownConfig("users", "user_id", "user_name", "user_image_path", "user_status"),
 	    "/DietaryRestrictions", new DropdownConfig("dietary_restrictions", "dietary_restriction_id", "dietary_restriction_name", null, null)
