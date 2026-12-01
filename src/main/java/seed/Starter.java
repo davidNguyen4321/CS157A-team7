@@ -269,7 +269,7 @@ public class Starter {
 		            recipe_id INT, appliance_id INT,
 		            PRIMARY KEY (recipe_id, appliance_id),
 		            FOREIGN KEY (recipe_id) REFERENCES recipes (recipe_id) ON DELETE CASCADE,
-		            FOREIGN KEY (appliance_id) REFERENCES appliances (appliance_id)
+		            FOREIGN KEY (appliance_id) REFERENCES appliances (appliance_id) ON DELETE CASCADE
 		        )
 		        """,
 		        """
@@ -277,7 +277,7 @@ public class Starter {
 		            recipe_id INT, ingredient_id INT,
 		            PRIMARY KEY (recipe_id, ingredient_id),
 					FOREIGN KEY (recipe_id) REFERENCES recipes (recipe_id) ON DELETE CASCADE,
-					FOREIGN KEY (ingredient_id) REFERENCES ingredients (ingredient_id),
+					FOREIGN KEY (ingredient_id) REFERENCES ingredients (ingredient_id) ON DELETE CASCADE,
 					amount DECIMAL(5,2) NULL,
 					amount_unit VARCHAR(25) NULL
 		        )
@@ -286,8 +286,8 @@ public class Starter {
 		        CREATE TABLE IF NOT EXISTS ingredients_violate_dietary_restrictions (
 		            ingredient_id INT, dietary_restriction_id INT,
 		            PRIMARY KEY (ingredient_id, dietary_restriction_id),
-		            FOREIGN KEY (ingredient_id) REFERENCES ingredients (ingredient_id),
-		            FOREIGN KEY (dietary_restriction_id) REFERENCES dietary_restrictions (dietary_restriction_id)
+		            FOREIGN KEY (ingredient_id) REFERENCES ingredients (ingredient_id) ON DELETE CASCADE,
+		            FOREIGN KEY (dietary_restriction_id) REFERENCES dietary_restrictions (dietary_restriction_id) ON DELETE CASCADE
 		        )
 		        """,
 		        """
@@ -295,7 +295,7 @@ public class Starter {
 		            recipe_id INT, cuisine_id INT,
 		            PRIMARY KEY (recipe_id, cuisine_id),
 		            FOREIGN KEY (recipe_id) REFERENCES recipes (recipe_id) ON DELETE CASCADE,
-		            FOREIGN KEY (cuisine_id) REFERENCES cuisines (cuisine_id)
+		            FOREIGN KEY (cuisine_id) REFERENCES cuisines (cuisine_id) ON DELETE CASCADE
 		        )
 		        """,
 		        """
@@ -303,7 +303,7 @@ public class Starter {
 		            recipe_id INT, dish_type_id INT,
 		            PRIMARY KEY (recipe_id, dish_type_id),
 		            FOREIGN KEY (recipe_id) REFERENCES recipes (recipe_id) ON DELETE CASCADE,
-		            FOREIGN KEY (dish_type_id) REFERENCES dish_types (dish_type_id)
+		            FOREIGN KEY (dish_type_id) REFERENCES dish_types (dish_type_id) ON DELETE CASCADE
 		        )
 		        """,
 		        """

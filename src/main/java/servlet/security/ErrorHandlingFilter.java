@@ -16,7 +16,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 
-@WebFilter(urlPatterns = {"/Recipes/*", "/Dropdown/*", "/Toggle/*"})
+@WebFilter(urlPatterns = {"/Recipes/*", "/Dropdown/*", "/Toggle/*", "/Reviews/*", "/Manage/*"})
 public class ErrorHandlingFilter implements Filter {
 
     @Override

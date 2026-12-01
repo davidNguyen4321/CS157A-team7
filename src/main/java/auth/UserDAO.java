@@ -96,4 +96,16 @@ public class UserDAO {
             throw new RuntimeException("Find user failed: " + e.getMessage(), e);
         }
     }
+    
+    public static boolean isAdmin(int userId, Connection connection) {
+        String sql = "SELECT 1 FROM users WHERE user_id = ? AND role = 'Admin' AND user_status = 'Active'";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Admin check failed: " + e.getMessage(), e);
+        }
+    }
 }

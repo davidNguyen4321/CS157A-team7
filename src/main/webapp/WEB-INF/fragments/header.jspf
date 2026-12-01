@@ -3,6 +3,7 @@
     String hdrName = (String) session.getAttribute("username");
     String hdrPic = (String) session.getAttribute("userImage");
     int hdrId = (Integer) session.getAttribute("userId");
+    boolean hdrIsAdmin = "Admin".equals(session.getAttribute("userRole"));
         
     // Fallback if currentTab isn't defined on a page like profile.jsp
     String activeTab = (request.getParameter("tab") != null) ? request.getParameter("tab") : "";
@@ -24,6 +25,9 @@
                     <a href="index.jsp?tab=discover" class="header-btn <%= "discover".equals(activeTab) ? "active" : "" %>">Discover</a>
                     <a href="index.jsp?tab=share" class="header-btn <%= "share".equals(activeTab) ? "active" : "" %>">Share</a>
                     <a href="index.jsp?tab=library" class="header-btn <%= "library".equals(activeTab) ? "active" : "" %>">Library</a>
+                    <% if (hdrIsAdmin) { %>
+					    <a href="index.jsp?tab=manage" class="header-btn <%= "manage".equals(activeTab) ? "active" : "" %>">Manage</a>
+					<% } %>
                 </nav>
             </div>
 

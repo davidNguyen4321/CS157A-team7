@@ -21,6 +21,7 @@
                 session.setAttribute("username", u.name);
                 session.setAttribute("userImage", u.imagePath);
                 session.setAttribute("userTimezone", u.timezone);
+                session.setAttribute("userRole", u.role);
                 response.sendRedirect("index.jsp");
                 return;
             }

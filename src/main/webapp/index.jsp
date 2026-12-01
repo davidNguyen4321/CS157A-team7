@@ -33,6 +33,10 @@
                 currentTab = "discover";
             }
             
+            if ("manage".equals(currentTab) && !"Admin".equals(session.getAttribute("userRole"))) {
+                currentTab = "discover";
+            }
+            
             Connection dbConnection = DbAccess.getConnection();
             int sessionUserId = (Integer) session.getAttribute("userId");
             String sessionUserTimezone = (String) session.getAttribute("userTimezone");
@@ -987,7 +991,79 @@
 			});
 			</script>
             <%
-            } else {
+            } else if ("manage".equals(currentTab)) {
+           	%>
+           	<div class="sections-container active">
+           	  <section>
+           	    <h2 class="section-title">Manage</h2>
+           	    <p class="section-subtitle">Add or remove ingredients, appliances, cuisines, dish types, and dietary restrictions</p>
+           	    <p id="manageStatus" class="mini-text" role="status"></p>
+
+           	    <% String[][] manageTypes = {
+			     {"Ingredient","Ingredients","ingredient","Ingredients"},
+			     {"Appliance","Appliances","appliance","Appliances"},
+			     {"Cuisine","Cuisines","cuisine","Cuisines"},
+			     {"Dish Type","DishTypes","dish type","Dish Types"},
+			     {"Dietary Restriction","DietaryRestrictions","dietary restriction","Dietary Restrictions"} 
+			    };
+			   	for (String[] m : manageTypes) { %>
+           	    <div class="share-field" data-type="<%= m[0] %>" data-path="<%= m[1] %>">
+           	      <div class="share-field-head"><h3><%= m[3] %></h3></div>
+
+           	      <form class="share-form manage-add" style="flex-direction:row;gap:.5rem;">
+           	        <input type="text" maxlength="100" placeholder="New <%= m[2] %> name" required>
+           	        <input type="text" maxlength="2000" placeholder="Description (optional)">
+           	        <button type="submit" class="recipe-button">Add</button>
+           	      </form>
+
+           	      <div class="filter-search-wrap">
+           	        <div class="search-top-bar"><span class="search-icon-fixed">🔍</span>
+           	          <input id="<%= m[1] %>Search" type="text" placeholder="Search to delete <%= m[2] %>..."></div>
+           	        <div id="<%= m[1] %>SearchContainer" class="filter-panel-search-container"></div>
+           	      </div>
+           	      <div id="<%= m[1] %>Container" class="filter-panel-container"></div>
+           	      <button type="button" class="genie-btn manage-delete">Delete selected</button>
+           	    </div>
+           	    <% } %>
+           	  </section>
+           	</div>
+
+           	<script>
+           	const ctx = '${pageContext.request.contextPath}';
+           	const filterIds = new Map();   // dropdown.jspf reads this global
+           	const status = msg => document.getElementById('manageStatus').textContent = msg;
+
+           	document.querySelectorAll('.share-field[data-type]').forEach(box => {
+           	    const type = box.dataset.type, p = box.dataset.path;
+           	    filterIds.set(type, []);
+           	    addDropdownListener(p + 'Search', type, p + 'SearchContainer', p + 'Container', ctx + '/Dropdown/' + p + '?');
+
+           	    async function call(action, body, okMsg) {
+           	        const res = await authFetch(ctx + '/Manage/' + p + '/' + action, {
+           	            method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
+           	        if (res.status === 403) return status('Admins only.');
+           	        if (res.status === 409) return status('That name already exists.');
+           	        if (!res.ok) return status('Something went wrong.');
+           	        status(okMsg);
+           	        return true;
+           	    }
+
+           	    box.querySelector('.manage-add').addEventListener('submit', async e => {
+           	        e.preventDefault();
+           	        const [name, desc] = e.target.querySelectorAll('input');
+           	        if (await call('Add', {name: name.value, description: desc.value}, 'Added ' + name.value + '.')) e.target.reset();
+           	    });
+
+           	    box.querySelector('.manage-delete').addEventListener('click', async () => {
+           	        const ids = [...filterIds.get(type)];
+           	        if (ids.length === 0) return status('Pick something to delete first.');
+           	        if (!confirm('Delete ' + ids.length + ' ' + type + '(s)? This also removes them from every recipe.')) return;
+           	        if (await call('Delete', {ids}, 'Deleted.')) clearFilters(type, p + 'Container');
+           	    });
+           	});
+           	</script>
+           	<%
+           	} else {
             %> <!-- Fallback: library (also the final option) -->
            	<div id="library" class="sections-container">
 	        	<section>
