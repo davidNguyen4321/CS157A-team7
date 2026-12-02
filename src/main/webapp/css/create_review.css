@@ -1,0 +1,77 @@
+.review-form-page {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+.review-form-card {
+    background: #fffdf9;
+    border: 1px solid #dccfbe;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.review-form-card h1 {
+    margin-top: 0;
+}
+
+.review-form-card label {
+    display: block;
+    margin-top: 1.25rem;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+.review-form-card input,
+.review-form-card select,
+.review-form-card textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8rem;
+    border: 1px solid #cfc2b2;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.review-form-card textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.review-form-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.review-submit-button,
+.review-cancel-button {
+    padding: 0.8rem 1.2rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.review-submit-button {
+    background: var(--accent);
+    color: white;
+    border: none;
+}
+
+.review-cancel-button {
+    color: inherit;
+    background: white;
+    border: 1px solid var(--border);
+    text-decoration: none;
+}
+
+.review-error {
+    display: none;
+    color: #b42318;
+    background: #fef3f2;
+    border: 1px solid #fecdca;
+    padding: 0.8rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
