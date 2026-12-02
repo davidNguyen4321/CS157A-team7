@@ -11,6 +11,10 @@
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.time.LocalDateTime" %>
 
+<%@ page import="recipe.ReviewItem" %>
+<%@ page import="recipe.ReviewListDAO" %>
+<%@ page import="java.util.List" %>
+
 <%@ include file="/WEB-INF/fragments/auth_check.jspf" %>
 <%@ include file="/WEB-INF/fragments/auth_fetch.jspf" %>
 <%@ include file="/WEB-INF/fragments/recipe_card_maker.jspf" %>
@@ -182,50 +186,33 @@ if (!available) {
             </a>
         </div>
         <div id="profileReviewsGrid" class="profile-grid"></div>
-        <%
-        String vsql = "SELECT r.RECIPE_ID, v.REVIEW_NAME, v.REVIEW_DESCRIPTION, v.RATING, r.RECIPE_IMAGE_PATH, " +
-                                  "v.REVIEW_ACTIVE_TIMESTAMP, r.RECIPE_NAME, v.REVIEW_IMAGE_PATH FROM REVIEWS v " +
-                                  "JOIN RECIPES r ON v.RECIPE_ID = r.RECIPE_ID " +
-                                  "WHERE v.REVIEWER_ID = ? AND v.REVIEW_STATUS = 'Active' " +
-                                  "ORDER BY v.REVIEW_ACTIVE_TIMESTAMP DESC LIMIT 5";
-                    boolean anyReview = false;
-                    try (PreparedStatement ps = con.prepareStatement(vsql)) {
-                        ps.setInt(1, profileId);
-                        try (ResultSet rs = ps.executeQuery()) {
-                            while (rs.next()) {
-                                anyReview = true;
-                                String rImage = rs.getString("RECIPE_IMAGE_PATH");
-                                String vImage = rs.getString("REVIEW_IMAGE_PATH");
-                                String combinedTitle = rs.getString("REVIEW_NAME") + " on " + rs.getString("RECIPE_NAME");
-                                String formattedTime = TimeFormatter.formatTimeAgo(rs.getObject("REVIEW_ACTIVE_TIMESTAMP", LocalDateTime.class), sessionUserTimezone);
-        %>
-			<script>
-			    addReviewCard(
-			        "profileReviewsGrid",
-			        <%=rs.getInt("RECIPE_ID")%>,
-			        "<%=WebUtils.escJS(rs.getString("RECIPE_NAME"))%>",
-			        <%=rImage != null ? "\"" + WebUtils.escJS(rImage) + "\"" : "null"%>,
-			        "<%=WebUtils.escJS(rs.getString("REVIEW_DESCRIPTION"))%>",
-			        <%=rs.getInt("RATING")%>,
-			        <%=vImage != null ? "\"" + WebUtils.escJS(vImage) + "\"" : "null"%>,
-					"<%=WebUtils.escJS(formattedTime)%>",
-			        <%=profileId%>,
-			        null,
-			        null,
-			        false,
-			        "${pageContext.request.contextPath}"
-			    );
-			</script>
-        <%      
-                    }
-                    if (!anyReview) { 
+                <%
+        List<ReviewItem> profileReviews = ReviewListDAO.findByReviewerId(profileId, 3, con, sessionUserTimezone);
+        if (profileReviews.isEmpty()) {
         %>
             <p>No reviews yet.</p>
-        <%          } 
-                }
-            } catch (Exception error){
-                out.println("<p>Database error: " + error.getMessage() + "</p>");
-            }
+        <%
+        }
+        for (ReviewItem review : profileReviews) {
+        %>
+            <script>
+                addReviewCard(
+                    "profileReviewsGrid",
+                    <%=review.recipeId%>,
+                    "<%=WebUtils.escJS(review.recipeName)%>",
+                    "<%=WebUtils.escJS(review.description)%>",
+                    <%=review.rating%>,
+                    <%=review.reviewImagePath != null ? "\"" + WebUtils.escJS(review.reviewImagePath) + "\"" : "null"%>,
+                    "<%=WebUtils.escJS(review.timeAgo)%>",
+                    <%=profileId%>,
+                    null,
+                    null,
+                    false,
+                    "${pageContext.request.contextPath}"
+                );
+            </script>
+        <%
+        }
         %>
     </section>
 <% } %>

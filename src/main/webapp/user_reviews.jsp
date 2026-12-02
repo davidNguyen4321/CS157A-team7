@@ -11,6 +11,10 @@
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.time.LocalDateTime" %>
 
+<%@ page import="recipe.ReviewItem" %>
+<%@ page import="recipe.ReviewListDAO" %>
+<%@ page import="java.util.List" %>
+
 <%@ include file="/WEB-INF/fragments/auth_check.jspf" %>
 <%@ include file="/WEB-INF/fragments/auth_fetch.jspf" %>
 <%@ include file="/WEB-INF/fragments/review_card_maker.jspf" %>
@@ -94,52 +98,16 @@ int profileId;
 
     <div id="allReviewsGrid" class="reviews-grid">
 
-<%
-    String reviewSql =
-        "SELECT r.RECIPE_ID, " +
-        "v.REVIEW_NAME, " +
-        "v.REVIEW_DESCRIPTION, " +
-        "v.RATING, " +
-        "r.RECIPE_IMAGE_PATH, " +
-        "v.REVIEW_ACTIVE_TIMESTAMP, " +
-        "r.RECIPE_NAME, " +
-        "v.REVIEW_IMAGE_PATH " +
-        "FROM REVIEWS v " +
-        "JOIN RECIPES r ON v.RECIPE_ID = r.RECIPE_ID " +
-        "WHERE v.REVIEWER_ID = ? " +
-        "AND v.REVIEW_STATUS = 'Active' " +
-        "ORDER BY v.REVIEW_ACTIVE_TIMESTAMP DESC";
-
-    boolean anyReview = false;
-
-    try (PreparedStatement ps = con.prepareStatement(reviewSql)) {
-
-        ps.setInt(1, profileId);
-
-        try (ResultSet rs = ps.executeQuery()) {
-
-        	while (rs.next()) {
-        	    anyReview = true;
-				
-        	    String recipeId = rs.getString("RECIPE_ID");
-
-        	    String reviewImage = rs.getString("REVIEW_IMAGE_PATH");
-
-        	    String reviewDescription =
-        	        rs.getString("REVIEW_DESCRIPTION");
-
-        	    String recipeName =
-        	        rs.getString("RECIPE_NAME");
-
-        	    String formattedTime =
-        	        TimeFormatter.formatTimeAgo(
-        	            rs.getObject(
-        	                "REVIEW_ACTIVE_TIMESTAMP",
-        	                LocalDateTime.class
-        	            ),
-        	            sessionUserTimezone
-        	        );
-        	%>
+	<%
+	    List<ReviewItem> reviews = ReviewListDAO.findByReviewerId(profileId, null, con, sessionUserTimezone);
+	
+	    for (ReviewItem review : reviews) {
+	        String recipeId = String.valueOf(review.recipeId);
+	        String reviewImage = review.reviewImagePath;
+	        String reviewDescription = review.description;
+	        String recipeName = review.recipeName;
+	        String formattedTime = review.timeAgo;
+	%>
 
         	<a class="review-card-link"
 			   href="${pageContext.request.contextPath}/recipe.jsp?recipeId=<%=recipeId%>">
@@ -163,10 +131,10 @@ int profileId;
 			        <div class="full-review-footer">
 			            <div class="card-rating">
 			                <span class="stars"
-			                      style="--rating: <%= rs.getInt("RATING") %>;"
-			                      aria-label="<%= rs.getInt("RATING") %> out of 5 stars">
+			                      style="--rating: <%= review.rating %>;"
+			                      aria-label="<%= review.rating %> out of 5 stars">
 			                </span>
-			                <span><%= rs.getInt("RATING") %>/5</span>
+			                <span><%= review.rating %>/5</span>
 			            </div>
 			            <span class="review-date"><%= WebUtils.esc(formattedTime) %></span>
 			        </div>
@@ -175,11 +143,9 @@ int profileId;
 
 			</a>
         	<%
-        	}
-        }
     }
 
-    if (!anyReview) {
+    if (reviews.isEmpty()) {
 %>
 
         <p>No reviews yet.</p>

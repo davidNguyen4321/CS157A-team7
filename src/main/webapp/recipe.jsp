@@ -42,7 +42,7 @@ int recipeId;
             return;
         }
 
-        reviews = ReviewListDAO.findByRecipeId(recipeId, dbConnection, sessionUserTimezone);
+        reviews = ReviewListDAO.findByRecipeId(recipeId, 3, dbConnection, sessionUserTimezone);
     } catch (Exception e) {
         Loggers.OPERATION.log(Level.SEVERE, Loggers.describe(request) + " => Unable to load recipe " + recipeId, e);
         response.sendError(500, "Unable to load recipe.");
@@ -289,7 +289,6 @@ int recipeId;
                         "recipeReviewsContainer",
                         <%=recipeId%>,
                         "<%=WebUtils.escJS(review.name)%>",
-                        null,
                         "<%=WebUtils.escJS(review.description)%>",
                         <%=review.rating%>,
                         <%=review.reviewImagePath != null ? "\"" + WebUtils.escJS(review.reviewImagePath) + "\"" : "null"%>,

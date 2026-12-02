@@ -183,13 +183,14 @@
 		}
 	}
 
-	async function loadRecipeStrip(containerId, authorIds, sortOptions, sessionUserId, cardOptions, bookmarkedOnly = false) {
+	async function loadRecipeStrip(containerId, authorIds, sortOptions, sessionUserId, cardOptions, bookmarkedOnly = false, limit = null) {
 		let recipes = await fetchRecipes("", sortOptions,
 			{ "Ingredient": [], "Appliance": [], "Author": authorIds, "Cuisine": [], "Dish Type": [], "Dietary Restriction": [], "Course": [] },
 			{ "Ingredient": 0, "Appliance": 0 },
 			{ "Bookmarks": {}, "Cooking Time": {}, "Ratings": {}, "Reviews": {} },
 			{ "Ai Generated Description": true, "Ai Generated Appliances": true, "Ai Generated Cuisines": true, 
 			  "Ai Generated Dish Types": true, "Ai Generated Cooking Minutes": true, "Ai Generated Courses": true, "Bookmarked Only": bookmarkedOnly });
+		if (limit) recipes = recipes.slice(0, limit);
 		await renderRecipeCards(containerId, recipes, sessionUserId, cardOptions);
 		return recipes;
 	}

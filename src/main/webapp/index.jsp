@@ -5,6 +5,10 @@
 <%@ page import="util.WebUtils" %>
 <%@ page import="util.TimeFormatter" %>
 
+<%@ page import="recipe.ReviewItem" %>
+<%@ page import="recipe.ReviewListDAO" %>
+<%@ page import="java.util.List" %>
+
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -663,52 +667,29 @@
 	               </div>
 	               <div id="reviewsScrollRow" class="horizontal-scroll-row">
 	                   <%
-	                   if (dbConnection != null) {
-	                                              String reviewSql =
-	                                                  "SELECT r.RECIPE_ID, r.RECIPE_NAME, r.RECIPE_IMAGE_PATH, " +
-	                                                  "v.REVIEW_DESCRIPTION, v.RATING, v.REVIEW_IMAGE_PATH, " +
-	                                                  "v.REVIEW_ACTIVE_TIMESTAMP, v.REVIEWER_ID, u.USER_NAME, " +
-	                                                  "u.USER_IMAGE_PATH FROM REVIEWS v " +
-	                                                  "JOIN RECIPES r ON v.RECIPE_ID = r.RECIPE_ID AND r.AUTHOR_ID = ? " +
-	                                                  "LEFT JOIN USERS u ON v.REVIEWER_ID = u.USER_ID " +
-	                                                  "WHERE v.REVIEW_STATUS = 'Active' " +
-	                                                  "ORDER BY v.REVIEW_ACTIVE_TIMESTAMP DESC";
-	                   	
-	                                              try (PreparedStatement reviewStatement = dbConnection.prepareStatement(reviewSql)) {
-	                                                  reviewStatement.setInt(1, sessionUserId);
-	                                                  try (ResultSet reviews = reviewStatement.executeQuery()) {
-	                                                      while (reviews.next()) {
-	                                                           String rImage = reviews.getString("RECIPE_IMAGE_PATH");
-	                                                           String vImage = reviews.getString("REVIEW_IMAGE_PATH");
-	                                                           String uImage = reviews.getString("USER_IMAGE_PATH");
-	                                                           String uName = reviews.getString("USER_NAME");
-	                                                           String formattedTime = TimeFormatter.formatTimeAgo(reviews.getObject("REVIEW_ACTIVE_TIMESTAMP", LocalDateTime.class), sessionUserTimezone);
-	                   %>
-						<script>
-						    addReviewCard(
-						        "reviewsScrollRow",
-						        <%=reviews.getInt("RECIPE_ID")%>,
-						        "<%=WebUtils.escJS(reviews.getString("RECIPE_NAME"))%>",
-						        <%=rImage != null ? "\"" + WebUtils.escJS(rImage) + "\"" : "null"%>,
-						        "<%=WebUtils.escJS(reviews.getString("REVIEW_DESCRIPTION"))%>",
-						        <%=reviews.getInt("RATING")%>,
-						        <%=vImage != null ? "\"" + WebUtils.escJS(vImage) + "\"" : "null"%>,
-								"<%=WebUtils.escJS(formattedTime)%>",
-						        <%=reviews.getInt("REVIEWER_ID")%>,
-						        <%=uName != null ? "\"" + WebUtils.escJS(uName) + "\"" : "null"%>,
-						        <%=uImage != null ? "\"" + WebUtils.escJS(uImage) + "\"" : "null"%>,
-						        true,
-						        "${pageContext.request.contextPath}"
-						    );
-						</script>
-	                   <%
-                                   }
-                               }
-                           } catch (Exception error) {
-                               out.println("<p>Database error: " + error.getMessage() + "</p>");
-                           }
-	                   }
-	                   %>
+						if (dbConnection != null) {
+						    for (ReviewItem review : ReviewListDAO.findByRecipeAuthorId(sessionUserId, null, dbConnection, sessionUserTimezone)) {
+						%>
+						    <script>
+						        addReviewCard(
+						            "reviewsScrollRow",
+						            <%=review.recipeId%>,
+						            "<%=WebUtils.escJS(review.recipeName)%>",
+						            "<%=WebUtils.escJS(review.description)%>",
+						            <%=review.rating%>,
+						            <%=review.reviewImagePath != null ? "\"" + WebUtils.escJS(review.reviewImagePath) + "\"" : "null"%>,
+						            "<%=WebUtils.escJS(review.timeAgo)%>",
+						            <%=review.reviewerId%>,
+						            <%=review.reviewerName != null ? "\"" + WebUtils.escJS(review.reviewerName) + "\"" : "null"%>,
+						            <%=review.reviewerImagePath != null ? "\"" + WebUtils.escJS(review.reviewerImagePath) + "\"" : "null"%>,
+						            true,
+						            "${pageContext.request.contextPath}"
+						        );
+						    </script>
+						<%
+						    }
+						}
+						%>
 	               </div>
 	           </section>
 	

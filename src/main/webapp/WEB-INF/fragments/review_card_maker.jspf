@@ -8,7 +8,7 @@ function createElementWithClass(tag, className, textContent) {
     return element;
 }
 
-async function addReviewCard(containerId, recipeId, recipeName, recipeImagePath,
+async function addReviewCard(containerId, recipeId, recipeName,
         reviewDescription, rating, reviewImagePath, timeAgo,
         reviewerId, userName, userImagePath, showUser, contextPath) {
     contextPath = contextPath || "";

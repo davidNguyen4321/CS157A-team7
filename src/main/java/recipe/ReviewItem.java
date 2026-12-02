@@ -1,6 +1,9 @@
 package recipe;
 
 public class ReviewItem {
+	public int recipeId;
+	public String recipeName;
+	
 	public int reviewerId;
 	public String name;
     public String description;
