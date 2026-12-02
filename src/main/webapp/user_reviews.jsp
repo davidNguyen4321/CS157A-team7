@@ -11,8 +11,8 @@
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.time.LocalDateTime" %>
 
-<%@ page import="recipe.ReviewItem" %>
-<%@ page import="recipe.ReviewListDAO" %>
+<%@ page import="rendering.ReviewItem" %>
+<%@ page import="rendering.ReviewListDAO" %>
 <%@ page import="java.util.List" %>
 
 <%@ include file="/WEB-INF/fragments/auth_check.jspf" %>

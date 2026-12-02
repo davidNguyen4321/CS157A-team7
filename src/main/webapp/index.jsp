@@ -130,31 +130,31 @@
 		                    		<div>
 			                    		<%
 			                    		if (dbConnection != null) {
-			                    			                    			String sql = "SELECT DISTINCT COURSE, COURSE + 0 AS COURSE_ID " +
-			                    			                    			     		 "FROM RECIPES " +
-			                    			                    			     		 "WHERE COURSE IS NOT NULL " +
-			                    			                    			     		 "ORDER BY COURSE + 0 ASC";
-			                    			                    			try (
-			                    			                    				PreparedStatement courseStatement = dbConnection.prepareStatement(sql);
-			                    			                    				ResultSet courseResults = courseStatement.executeQuery()
-			                    			                    			) {
-			                    			                    				while(courseResults.next()){
-			                    			                    		            int courseId = courseResults.getInt("COURSE_ID");
-			                    			                    		            String courseName = courseResults.getString("COURSE");
+   			                    			String sql = "SELECT DISTINCT course, course + 0 AS course_id " +
+   			                    			     		 "FROM recipes " +
+   			                    			     		 "WHERE course IS NOT NULL " +
+   			                    			     		 "ORDER BY course + 0 ASC";
+   			                    			try (
+   			                    				PreparedStatement courseStatement = dbConnection.prepareStatement(sql);
+   			                    				ResultSet courseResults = courseStatement.executeQuery()
+   			                    			) {
+   			                    				while(courseResults.next()){
+   			                    		            int courseId = courseResults.getInt("course_id");
+   			                    		            String courseName = courseResults.getString("course");
 			                    		%>
-													    <button type="button" class="filter-panel-mini-container-2" onclick="toggleBasicFilter(this, 'Course', <%=courseId%>)">
-													        <h2 class="mini-text" style="color:#1F1800; font-size: 0.75rem;  font-weight: bold;">
-													            <%=courseName%>
-													        </h2>
-													    </button>
-													<%
-													}
-															                    				}
-															     					   	catch (Exception error) {
-															   					    		out.println("<p>Database error: " +error.getMessage() + "</p>");
-															   					    	}
-															                    			}
-													%>
+										    <button type="button" class="filter-panel-mini-container-2" onclick="toggleBasicFilter(this, 'Course', <%=courseId%>)">
+										        <h2 class="mini-text" style="color:#1F1800; font-size: 0.75rem;  font-weight: bold;">
+										            <%=courseName%>
+										        </h2>
+										    </button>
+										<%
+												}
+		                    				}
+				     					   	catch (Exception error) {
+				   					    		out.println("<p>Database error: " +error.getMessage() + "</p>");
+				   					    	}
+		                    			}
+										%>
 			                    	</div>
 	                    		</div>
 	                    	<div class="filter-panel-container-no-grid">
@@ -223,17 +223,16 @@
 			                    	<div class="filter-panel-container">
 			                    		<%
 			                    		if (dbConnection != null) {
-			                    				       						String sql = 
-			                    				     					    				"SELECT DIETARY_RESTRICTION_ID, DIETARY_RESTRICTION_NAME " +
-			                    				     					    				"FROM DIETARY_RESTRICTIONS " +
-			                    				     					    				"ORDER BY DIETARY_RESTRICTION_NAME ASC";
-			                    				     					    try (
-			                    				     	                        PreparedStatement statement = dbConnection.prepareStatement(sql);
-			                    				                                ResultSet dietaryRestrictions = statement.executeQuery()
-			                    				                            ) {
-			                    				     					    	while(dietaryRestrictions.next()){
-			                    				     					    		int dietaryRestrictionId = dietaryRestrictions.getInt("DIETARY_RESTRICTION_ID");
-			                    				     					    		String dietaryRestrictionName = dietaryRestrictions.getString("DIETARY_RESTRICTION_NAME");
+   				       						String sql = "SELECT dietary_restriction_id, dietary_restriction_name " +
+	     					    						 "FROM dietary_restrictions " +
+			     					    				 "ORDER BY dietary_restriction_name ASC";
+   				     					    try (
+   				     	                        PreparedStatement statement = dbConnection.prepareStatement(sql);
+   				                                ResultSet dietaryRestrictions = statement.executeQuery()
+   				                            ) {
+   				     					    	while(dietaryRestrictions.next()){
+   				     					    		int dietaryRestrictionId = dietaryRestrictions.getInt("dietary_restriction_id");
+   				     					    		String dietaryRestrictionName = dietaryRestrictions.getString("dietary_restriction_name");
 			                    		%>
 			                    			<button type="button" class="mini-container-toggleable" style="cursor:pointer; justify-content: center; align-items: center;" onclick="toggleBasicFilter(this, 'Dietary Restriction', <%=dietaryRestrictionId%> )">
 			                    				<h2 class="mini-text" style="color:#1F1800; font-size: 1rem;">
@@ -241,12 +240,12 @@
 						                    	</h2>
 			                    			</button>
 			                    		<%
-			                    		}
-			                    			                    			                    				}
-			                    			                    					     					   	catch (Exception error){
-			                    			                    					   					    	out.println("<p>Database error: " +error.getMessage() + "</p>");
-			                    			                    					   					    	}
-			                    			                    			                    			}
+			                    				}
+		                    				}
+				     					   	catch (Exception error) {
+				   					    		out.println("<p>Database error: " +error.getMessage() + "</p>");
+				   					    	}
+		                    			}
 			                    		%>
 									</div>
 	                    		</div>
@@ -630,32 +629,32 @@
 	               <div id="followedScrollRow" class="horizontal-scroll-row"></div>
 					<%
 					if (dbConnection != null) {
-									    ArrayList<Integer> followedIds = new ArrayList<>();
-									    String sql = "SELECT following_id FROM follow WHERE follower_id = ?";
-									    try (PreparedStatement ps = dbConnection.prepareStatement(sql)) {
-									        ps.setInt(1, sessionUserId);
-									        try (ResultSet rs = ps.executeQuery()) {
-									            while (rs.next()) followedIds.add(rs.getInt("following_id"));
-									        }
-									    } 
-									    catch (Exception error) {
-									        out.println("<p>Database error: " + error.getMessage() + "</p>");
-									    }
-									    if (!followedIds.isEmpty()) {
+					    ArrayList<Integer> followedIds = new ArrayList<>();
+					    String sql = "SELECT following_id FROM follow WHERE follower_id = ?";
+					    try (PreparedStatement ps = dbConnection.prepareStatement(sql)) {
+					        ps.setInt(1, sessionUserId);
+					        try (ResultSet rs = ps.executeQuery()) {
+					            while (rs.next()) followedIds.add(rs.getInt("following_id"));
+					        }
+					    } 
+					    catch (Exception error) {
+					        out.println("<p>Database error: " + error.getMessage() + "</p>");
+					    }
+					    if (!followedIds.isEmpty()) {
 					%>
-							<script>
-							    loadRecipeStrip(
-						    		"followedScrollRow", 
-						    		<%=followedIds%>, 
-						    		{ "Publication Date": "descending" },
-						            <%=sessionUserId%>, 
-						            { showUser: true, rank: false },
-						            false
-							    );
-							</script>
+						<script>
+						    loadRecipeStrip(
+					    		"followedScrollRow", 
+					    		<%=followedIds%>, 
+					    		{ "Publication Date": "descending" },
+					            <%=sessionUserId%>, 
+					            { showUser: true, rank: false },
+					            false
+						    );
+						</script>
 					<%
+						}
 					}
-									}
 					%>
 	           </section>
 	

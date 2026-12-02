@@ -2,10 +2,10 @@
 
 <%@ page import="database.DbAccess" %>
 <%@ page import="java.sql.Connection" %>
-<%@ page import="recipe.ReviewListDAO" %>
-<%@ page import="recipe.ReviewItem" %>
-<%@ page import="recipe.RecipeDAO" %>
-<%@ page import="recipe.Recipe" %>
+<%@ page import="rendering.ReviewListDAO" %>
+<%@ page import="rendering.ReviewItem" %>
+<%@ page import="rendering.RecipeDAO" %>
+<%@ page import="rendering.Recipe" %>
 <%@ page import="util.WebUtils" %>
 <%@ page import="java.util.List" %>
 <%@ page import="util.Loggers" %>

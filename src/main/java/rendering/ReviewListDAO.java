@@ -1,4 +1,4 @@
-package recipe;
+package rendering;
 
 import util.SqlBuilder;
 import util.TimeFormatter;

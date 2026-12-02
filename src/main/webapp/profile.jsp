@@ -11,8 +11,8 @@
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.time.LocalDateTime" %>
 
-<%@ page import="recipe.ReviewItem" %>
-<%@ page import="recipe.ReviewListDAO" %>
+<%@ page import="rendering.ReviewItem" %>
+<%@ page import="rendering.ReviewListDAO" %>
 <%@ page import="java.util.List" %>
 
 <%@ include file="/WEB-INF/fragments/auth_check.jspf" %>
@@ -141,15 +141,15 @@ if (!available) {
 		
 	</script>
 	<%
-	if(profileId!=sessionUserId){
-			String fsql = "SELECT 1 FROM FOLLOW " + 
-				  "WHERE FOLLOWER_ID = ? " +
-				  "AND FOLLOWING_ID = ? ";
-			try(PreparedStatement followStatement = con.prepareStatement(fsql)){
-		followStatement.setInt(1, sessionUserId);
-		followStatement.setInt(2, profileId);
-		try(ResultSet rs = followStatement.executeQuery()){
-			boolean isFollowing = rs.next();
+	if (profileId != sessionUserId) {
+		String fsql = "SELECT 1 FROM follow " + 
+			  		  "WHERE follower_id = ? " +
+			  		  "AND following_id = ? ";
+		try (PreparedStatement followStatement = con.prepareStatement(fsql)) {
+			followStatement.setInt(1, sessionUserId);
+			followStatement.setInt(2, profileId);
+			try (ResultSet rs = followStatement.executeQuery()) {
+				boolean isFollowing = rs.next();
 	%>
 		<script>
 			let container = document.getElementById("profile-container");		
@@ -157,9 +157,11 @@ if (!available) {
       		createNewFollow(button, <%=profileId%>, <%=isFollowing%>);
       		container.append(button);
 		</script>
-		<%
-		}}}
-		%>
+	<%
+			}
+		}
+	}
+	%>
         <script>
         loadRecipeStrip(
             "recipeGrid",
@@ -177,7 +179,7 @@ if (!available) {
         </div>
     </section>
 
-<section class="profile-section">
+	<section class="profile-section">
         <div class="profile-section-head">
             <h2>Reviews</h2>
             <a class="see-all"

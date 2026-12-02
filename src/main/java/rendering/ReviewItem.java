@@ -1,4 +1,4 @@
-package recipe;
+package rendering;
 
 public class ReviewItem {
 	public int recipeId;

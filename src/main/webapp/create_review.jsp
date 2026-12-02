@@ -3,8 +3,8 @@
          pageEncoding="UTF-8"%>
 
 <%@ page import="database.DbAccess" %>
-<%@ page import="recipe.RecipeDAO" %>
-<%@ page import="recipe.Recipe" %>
+<%@ page import="rendering.RecipeDAO" %>
+<%@ page import="rendering.Recipe" %>
 <%@ page import="util.WebUtils" %>
 
 <%@ page import="java.sql.Connection" %>
