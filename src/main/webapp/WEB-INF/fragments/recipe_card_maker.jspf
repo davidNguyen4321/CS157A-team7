@@ -27,15 +27,12 @@
 	    	
 	    	let recipeImageContainer = document.createElement("div");
 	    	recipeImageContainer.classList.add("recipe-card-img");
-	    	let recipeImage = document.createElement("img");
-			if(recipeImagePath){
+			if(recipeImagePath && recipeImagePath.trim() !== ""){
+				let recipeImage = document.createElement("img");
 				recipeImage.setAttribute('src', "${pageContext.request.contextPath}"+recipeImagePath);
+				recipeImage.setAttribute('alt', "Recipe");
+				recipeImageContainer.append(recipeImage);
 			}
-			else{
-				recipeImage.setAttribute('src', "${pageContext.request.contextPath}/images/recipes/recipe-placeholder.jpg");
-			}
-			recipeImage.setAttribute('alt', "Recipe");
-	    	recipeImageContainer.append(recipeImage);
 	    	
 	    	let recipeBadges = document.createElement("div");
 	    	recipeBadges.classList.add("recipe-card-badges");

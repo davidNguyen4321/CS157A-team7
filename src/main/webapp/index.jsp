@@ -211,8 +211,8 @@
 	                    		</div>
 	                    	</div>
 	                    	<hr class="hrounded-divider" style="border-color:#1F1800; opacity:0.6;"> 
-	                    	<div class="filter-panel-container-no-grid">
-	                    		<div class="filter-panel-mini"  style="min-width: 200px;">
+	                    	<div class="filter-panel-container-no-grid filter-panel-stack">
+	                    		<div class="filter-panel-mini">
 	                    			<h2 class="mini-text" style="color:#1F1800; font-size: 1rem;">
 										Dietary Restrictions
 			                    	</h2>
@@ -246,10 +246,8 @@
 			                    		%>
 									</div>
 	                    		</div>
-	                    		<div class="filter-panel-mini"  style="flex: 0; min-width: 450px;">
-	                    			<h2 class="mini-text" style="color:#1F1800; font-size: 1rem;">
-											Ranges
-				                    	</h2>
+	                    		<div class="filter-panel-mini">
+				                    	<div class="filter-ranges-row">
 				                    	<div class="filter-panel-mini">
 			                    			<h2 class="mini-text" style="color:#523F00; font-size: 0.9rem;">
 											Reviews
@@ -325,6 +323,7 @@
 				                    			</h2>
 				                    		</div>
 			                    		</div>
+			                    	  </div>
 			                    	</div>
 	                    		</div>
 	                    	</div>
@@ -874,6 +873,7 @@
 			        { type: 'number', min: '0.01', max: '999.99', step: '0.01', placeholder: 'Amount' });
 			    const unit = Object.assign(document.createElement('input'),
 			        { type: 'text', maxLength: 25, placeholder: 'Unit (cups, g...)' });
+				amount.addEventListener('wheel', e => e.preventDefault(), { passive: false });
 			    row.append(label, amount, unit);
 			    el('IngredientAmounts').append(row);
 			    ingredientRows.set(id, { amount, unit, row });

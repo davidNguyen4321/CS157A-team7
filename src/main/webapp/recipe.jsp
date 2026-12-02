@@ -50,10 +50,7 @@ int recipeId;
     }
 
     String imagePath = recipe.imagePath;
-
-    if (imagePath == null || imagePath.isEmpty()) {
-        imagePath = "/images/recipes/recipe-placeholder.jpg";
-    }
+    boolean hasImage = imagePath != null && !imagePath.trim().isEmpty();
 %>
 
 <!DOCTYPE html>
@@ -74,10 +71,12 @@ int recipeId;
 
 <main class="recipe-page">
 
-    <section class="recipe-hero">
-        <img class="recipe-hero-image"
-             src="${pageContext.request.contextPath}<%= WebUtils.esc(imagePath) %>"
-             alt="<%= WebUtils.esc(recipe.name) %>">
+    <section class="recipe-hero<%= hasImage ? "" : " no-image" %>">
+        <% if (hasImage) { %>
+            <img class="recipe-hero-image"
+                 src="${pageContext.request.contextPath}<%= WebUtils.esc(imagePath) %>"
+                 alt="<%= WebUtils.esc(recipe.name) %>">
+        <% } %>
 
         <div>
             <h1><%=WebUtils.esc(recipe.name)%></h1>

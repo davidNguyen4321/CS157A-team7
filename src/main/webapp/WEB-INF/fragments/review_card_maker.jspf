@@ -16,7 +16,6 @@ async function addReviewCard(containerId, recipeId, recipeName, recipeImagePath,
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    let reviewImage = reviewImagePath || recipeImagePath || "/images/recipes/recipe-placeholder.jpg";
     let userImage = userImagePath || "/images/users/user-placeholder.png";
 
     const reviewCard = createElementWithClass("article", "review-card");

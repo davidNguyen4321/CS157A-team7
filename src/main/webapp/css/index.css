@@ -1168,6 +1168,46 @@ footer {
     color: inherit;
 }
 
+/* Dietary Restrictions on top, Ranges underneath */
+.filter-panel-stack {
+  flex-direction: column;
+}
+.filter-panel-stack > .filter-panel-mini {
+  flex: none;
+  height: auto;
+}
+
+/* Four ranges in one row */
+.filter-ranges-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  background-color: #FFF7D9;
+}
+.filter-ranges-row > .filter-panel-mini {
+  height: auto;
+  flex: none;
+}
+
+/* Narrower windows: 2 x 2 instead of squeezing four across */
+@media (max-width: 1100px) {
+  .filter-ranges-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.filter-ranges-row {
+  align-items: start;
+}
+.filter-ranges-row .filter-panel-mini-flex {
+  height: auto;
+}
+
+.share-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
 .share-form { display: flex; flex-direction: column; gap: 1rem; max-width: 640px; }
 .share-form label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; }
 .share-form input[type=text], .share-form input[type=number], .share-form textarea, .share-form select { padding: 0.5rem; font: inherit; }

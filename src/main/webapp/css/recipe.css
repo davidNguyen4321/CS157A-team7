@@ -18,6 +18,10 @@
     border-radius: 12px;
 }
 
+.recipe-hero.no-image {
+    grid-template-columns: 1fr;
+}
+
 .recipe-page h1 {
     font-family: 'Fraunces', serif;
     font-size: 3rem;
