@@ -5,8 +5,8 @@
 <%@ page import="util.WebUtils" %>
 <%@ page import="util.TimeFormatter" %>
 
-<%@ page import="recipe.ReviewItem" %>
-<%@ page import="recipe.ReviewListDAO" %>
+<%@ page import="rendering.ReviewItem" %>
+<%@ page import="rendering.ReviewListDAO" %>
 <%@ page import="java.util.List" %>
 
 <%@ page import="java.sql.Connection" %>
