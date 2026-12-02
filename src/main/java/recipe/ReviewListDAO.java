@@ -36,7 +36,7 @@ public class ReviewListDAO {
 	public static List<ReviewItem> find(String condition, int id, Integer limit, Connection dbConnection, String sessionUserTimezone) {
 		SqlBuilder sb = new SqlBuilder();
         
-        sb.addString("SELECT reviewer_id, review_name, review_description, rating, review_active_timestamp, review_image_path, user_name, user_image_path ")
+        sb.addString("SELECT recipe_id, recipe_name, reviewer_id, review_name, review_description, rating, review_active_timestamp, review_image_path, user_name, user_image_path ")
           .addString("FROM reviews NATURAL JOIN recipes NATURAL LEFT JOIN (SELECT user_id AS reviewer_id, user_name, user_image_path FROM users) reviewers ")
 		  .addString("WHERE review_status = 'Active' AND " + condition + " ").addParam(id);
         sb.addString("ORDER BY review_active_timestamp DESC ");
