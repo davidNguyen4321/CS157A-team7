@@ -265,7 +265,7 @@ int recipeId;
             if (!reviews.isEmpty()) {
             %>
                 <a class="see-all-link"
-                   href="${pageContext.request.contextPath}/recipe_reviews.jsp?recipeId=<%=recipeId%>">
+                   href="${pageContext.request.contextPath}/see_all.jsp?list=recipe-reviews&amp;id=<%=recipeId%>">
                     See all <span class="see-all-arrow" aria-hidden="true">&rarr;</span>
                 </a>
             <%

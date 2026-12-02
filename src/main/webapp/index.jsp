@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 
 <%@ page import="database.DbAccess" %>
+<%@ page import="rendering.FollowDAO" %>
 
 <%@ page import="util.WebUtils" %>
 <%@ page import="util.TimeFormatter" %>
@@ -622,52 +623,42 @@
 	
 	           <!-- Your Feed -->
 	           <section>
-	               <div>
-	                   <h2 class="section-title">Your Feed</h2>
-	                   <p class="section-subtitle">Latest recipes from your favorite creators</p>
-	               </div>
-	               <div id="followedScrollRow" class="horizontal-scroll-row"></div>
+	               <div class="section-head">
+					    <div>
+					        <h2 class="section-title">Your Feed</h2>
+					        <p class="section-subtitle">Latest recipes from your favorite creators</p>
+					    </div>
+					    <a class="see-all-link" href="${pageContext.request.contextPath}/see_all.jsp?list=feed">See all &rarr;</a>
+					</div>
+	               <div id="followedScrollRow" class="preview-row"></div>
 					<%
 					if (dbConnection != null) {
-					    ArrayList<Integer> followedIds = new ArrayList<>();
-					    String sql = "SELECT following_id FROM follow WHERE follower_id = ?";
-					    try (PreparedStatement ps = dbConnection.prepareStatement(sql)) {
-					        ps.setInt(1, sessionUserId);
-					        try (ResultSet rs = ps.executeQuery()) {
-					            while (rs.next()) followedIds.add(rs.getInt("following_id"));
-					        }
-					    } 
-					    catch (Exception error) {
-					        out.println("<p>Database error: " + error.getMessage() + "</p>");
-					    }
+					    List<Integer> followedIds = FollowDAO.findFollowingIds(sessionUserId, dbConnection);
 					    if (!followedIds.isEmpty()) {
 					%>
-						<script>
-						    loadRecipeStrip(
-					    		"followedScrollRow", 
-					    		<%=followedIds%>, 
-					    		{ "Publication Date": "descending" },
-					            <%=sessionUserId%>, 
-					            { showUser: true, rank: false },
-					            false
-						    );
-						</script>
+					    <script>
+					        loadRecipeStrip("followedScrollRow", <%=followedIds%>, { "Publication Date": "descending" },
+					            <%=sessionUserId%>, { showUser: true, rank: false }, false, 4);
+					    </script>
 					<%
-						}
+					    }
 					}
 					%>
 	           </section>
 	
 	           <!-- Reviews for You -->
 				<section>
-	               <div>
-	                   <h2 class="section-title">Reviews for You</h2>
-	                   <p class="section-subtitle">What people are saying about your recipes</p>
-	               </div>
-	               <div id="reviewsScrollRow" class="horizontal-scroll-row">
+	               <div class="section-head">
+		               <div>
+		                   <h2 class="section-title">Reviews for You</h2>
+		                   <p class="section-subtitle">What people are saying about your recipes</p>
+		               </div>
+		               <a class="see-all-link" href="${pageContext.request.contextPath}/see_all.jsp?list=reviews-for-you">See all &rarr;</a>
+		           </div>
+	               <div id="reviewsScrollRow" class="preview-row">
 	                   <%
 						if (dbConnection != null) {
-						    for (ReviewItem review : ReviewListDAO.findByRecipeAuthorId(sessionUserId, null, dbConnection, sessionUserTimezone)) {
+						    for (ReviewItem review : ReviewListDAO.findByRecipeAuthorId(sessionUserId, 4, dbConnection, sessionUserTimezone)) {
 						%>
 						    <script>
 						        addReviewCard(
@@ -694,11 +685,14 @@
 	
 	           	<!-- Your Most Popular -->
 	           	<section>
-	               	<div>
-	               	    <h2 class="section-title">Your Most Popular</h2>
-	               	    <p class="section-subtitle">Which of your recipes are the most popular</p>
-	               	</div>
-	               	<div id="popularScrollRow" class="horizontal-scroll-row"></div>
+	               	<div class="section-head">
+		               	<div>
+		               	    <h2 class="section-title">Your Most Popular</h2>
+		               	    <p class="section-subtitle">Which of your recipes are the most popular</p>
+		               	</div>
+		                <a class="see-all-link" href="${pageContext.request.contextPath}/see_all.jsp?list=popular">See all &rarr;</a>
+		            </div>
+	               	<div id="popularScrollRow" class="preview-row"></div>
 	               	<script>
 	               	loadRecipeStrip(
 	                	"popularScrollRow", 
@@ -706,7 +700,7 @@
 	                    { "Bookmarks": "descending", "Publication Date": "descending" },
 	                    <%= sessionUserId %>, 
 	                    { showUser: false, rank: true },
-						false
+						false, 4
 	                );
 	               	</script>
 	           	</section>

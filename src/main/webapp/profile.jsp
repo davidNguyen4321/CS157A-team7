@@ -68,7 +68,7 @@ if (!available) {
         <div class="profile-section-head">
             <h2>Recipes</h2>
             <a class="see-all"
-	            href="${pageContext.request.contextPath}/user_recipes.jsp?id=<%=profileId%>">  
+	            href="${pageContext.request.contextPath}/see_all.jsp?list=user-recipes&amp;id=<%=profileId%>">  
 	            See all &rarr;
             </a>
         </div>
@@ -183,7 +183,7 @@ if (!available) {
         <div class="profile-section-head">
             <h2>Reviews</h2>
             <a class="see-all"
-            	href="${pageContext.request.contextPath}/user_reviews.jsp?id=<%=profileId%>">
+            	href="${pageContext.request.contextPath}/see_all.jsp?list=user-reviews&amp;id=<%=profileId%>">
             	See all &rarr;
             </a>
         </div>

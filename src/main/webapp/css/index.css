@@ -1208,6 +1208,22 @@ footer {
   box-sizing: border-box;
 }
 
+/* "See all" section headers */
+.section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.see-all-link { font-size: 0.95rem; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.see-all-link:hover { text-decoration: underline; }
+
+/* 4 across instead of a horizontal scrollbar */
+.preview-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.preview-row .search-recipe-card,
+.preview-row .review-card { width: auto; min-width: 0; }
+.preview-row:not(:has(*))::before {
+  content: "No elements found."; grid-column: 1 / -1;
+  font-style: italic; color: #403200; font-size: 0.85rem;
+}
+@media (max-width: 1100px) { .preview-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px)  { .preview-row { grid-template-columns: 1fr; } }
+
 .share-form { display: flex; flex-direction: column; gap: 1rem; max-width: 640px; }
 .share-form label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; }
 .share-form input[type=text], .share-form input[type=number], .share-form textarea, .share-form select { padding: 0.5rem; font: inherit; }
