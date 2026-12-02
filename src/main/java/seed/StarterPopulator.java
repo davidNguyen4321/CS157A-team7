@@ -82,7 +82,7 @@ public class StarterPopulator {
 			            'grilldaddy2132@gmail.com'
 			        ),
 			        (
-			            'Sue mei',
+			            'Sue Mei Pls',
 			            '/images/users/sue_mei.jpg',
 			            'I am a predator and I like to eat things raw. What are you going to do? Sue me? Ha, good luck!',
 			            '2025-06-06 16:09:16',
@@ -106,7 +106,7 @@ public class StarterPopulator {
 			            'justForRecipeGenieSC@gmail.com'
 			        ),
 			        (
-			            '67_67',
+			            '67_67_67_67',
 			            NULL,
 			            'Your dishes all fucking suck! If you take offense, that is your problem!',
 			            '2026-09-10 09:09:09',
@@ -171,9 +171,9 @@ public class StarterPopulator {
 			    PasswordHasher.hash("PeterParker"),
 			    PasswordHasher.hash("ValerieVance"),
 			    PasswordHasher.hash("GrillBoss"),
-			    PasswordHasher.hash("SueMei"),
+			    PasswordHasher.hash("SueMeiPls"),
 			    PasswordHasher.hash("StephCurry"),
-			    PasswordHasher.hash("67_67"),
+			    PasswordHasher.hash("67_67_67_67"),
 			    PasswordHasher.hash("RealGordanRamsay"),
 			    PasswordHasher.hash("Timothy32612"),
 			    PasswordHasher.hash("Timothy32613"),
@@ -559,7 +559,7 @@ public class StarterPopulator {
 				        'Approved',
 				        'Inappropriate Content',
 				        NULL,
-				        'Sue mei',
+				        'Sue Mei Pls',
 				        '/images/users/sue_mei.jpg',
 				        'I am a predator and I like to eat things raw. What are you going to do? Sue me? Ha, good luck!',
 				        '2025-06-06 16:09:16',
@@ -657,7 +657,7 @@ public class StarterPopulator {
 				        'Approved',
 				        'Harassment',
 				        NULL,
-				        '67_67',
+				        '67_67_67_67',
 				        NULL,
 				        'Your dishes all fucking suck! If you take offense, that is your problem!',
 				        '2026-09-10 09:09:09',
@@ -734,8 +734,8 @@ public class StarterPopulator {
 				"""
 				INSERT INTO review_reports (snapshot_review_id, snapshot_rating, snapshot_recipe_id, report_id) VALUES
 				    (6, 5, 8, 4),  -- Valerie Vance reporting Grill Boss's 5-star review (Report ID 4)
-				    (1, 1, 3, 7),  -- Peter Parker reporting 67_67's abusive review (Report ID 7)
-				    (2, 1, 8, 8),  -- Sue mei reporting 67_67's hostile review (Report ID 8)
+				    (1, 1, 3, 7),  -- Peter Parker reporting 67_67_67_67's abusive review (Report ID 7)
+				    (2, 1, 8, 8),  -- Sue Mei Pls reporting 67_67_67_67's hostile review (Report ID 8)
 				    (5, 2, 3, 10); -- Peter Parker reporting Jeremy Lin's review (Report ID 10)
 				""",
 				"""
@@ -757,8 +757,8 @@ public class StarterPopulator {
 				        'Severe',
 				        'N/A',
 				        NULL,
-				        6, -- VIOLATOR_ID: Sue mei
-				        2  -- REPORT_ID: Valerie Vance reporting Sue mei''s bio
+				        6, -- VIOLATOR_ID: Sue Mei Pls
+				        2  -- REPORT_ID: Valerie Vance reporting Sue Mei Pls''s bio
 				    ),
 				    (
 				        'Copyright infringement regarding Classic American Breakfast Sandwich recipe.',
@@ -787,8 +787,8 @@ public class StarterPopulator {
 				        'Minor',
 				        'N/A',
 				        '2026-10-13 11:20:00',
-				        8, -- VIOLATOR_ID: 67_67
-				        7  -- REPORT_ID: Peter Parker reporting 67_67
+				        8, -- VIOLATOR_ID: 67_67_67_67
+				        7  -- REPORT_ID: Peter Parker reporting 67_67_67_67
 				    ),
 				    (
 				        'Hostile and inappropriate language left on recipe review.',
@@ -797,8 +797,8 @@ public class StarterPopulator {
 				        'Moderate',
 				        'All',
 				        '2026-11-14 16:45:00',
-				        8, -- VIOLATOR_ID: 67_67
-				        8  -- REPORT_ID: Sue mei reporting 67_67
+				        8, -- VIOLATOR_ID: 67_67_67_67
+				        8  -- REPORT_ID: Sue Mei Pls reporting 67_67_67_67
 				    ),
 				    (
 				        'Toxic biography description.',
@@ -807,8 +807,8 @@ public class StarterPopulator {
 				        'Minor',
 				        'N/A',
 				        NULL,
-				        8, -- VIOLATOR_ID: 67_67
-				        9  -- REPORT_ID: Grill Boss reporting 67_67
+				        8, -- VIOLATOR_ID: 67_67_67_67
+				        9  -- REPORT_ID: Grill Boss reporting 67_67_67_67
 				    ),
 				    (
 				        'Automated spam recipe creation and platform manipulation.',
@@ -952,8 +952,8 @@ public class StarterPopulator {
 				    (5, 3), -- Grill Boss -> Air-Fried Crispy Korean Beondegi
 				    (5, 4), -- Grill Boss -> Toasted Sandwich with Egg, Cheese, and Veggies!
 				    (5, 8), -- Grill Boss -> Sashimi Salad
-				    (6, 3), -- Sue mei -> Air-Fried Crispy Korean Beondegi
-				    (6, 7), -- Sue mei -> Grilled Steak
+				    (6, 3), -- Sue Mei Pls -> Air-Fried Crispy Korean Beondegi
+				    (6, 7), -- Sue Mei Pls -> Grilled Steak
 				    (7, 4), -- Steph Curry -> Toasted Sandwich with Egg, Cheese, and Veggies!
 				    (7, 7); -- Steph Curry -> Grilled Steak
 				""",
@@ -961,12 +961,12 @@ public class StarterPopulator {
 				INSERT INTO follow (follower_id, following_id) VALUES
 				    (2, 1), -- Mary Baker follows Jeremy Lin
 				    (3, 5), -- Peter Parker follows Grill Boss
-				    (3, 6), -- Peter Parker follows Sue mei
+				    (3, 6), -- Peter Parker follows Sue Mei Pls
 				    (5, 1), -- Grill Boss follows Jeremy Lin
 				    (5, 3), -- Grill Boss follows Peter Parker
-				    (5, 6), -- Grill Boss follows Sue mei
-				    (6, 3), -- Sue mei follows Peter Parker
-				    (6, 5), -- Sue mei follows Grill Boss
+				    (5, 6), -- Grill Boss follows Sue Mei Pls
+				    (6, 3), -- Sue Mei Pls follows Peter Parker
+				    (6, 5), -- Sue Mei Pls follows Grill Boss
 				    (7, 1), -- Steph Curry follows Jeremy Lin
 				    (7, 5); -- Steph Curry follows Grill Boss
 				""",
