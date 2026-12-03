@@ -288,16 +288,17 @@ int recipeId;
                     addReviewCard(
                         "recipeReviewsContainer",
                         <%=recipeId%>,
-                        "<%=WebUtils.escJS(review.name)%>",
-                        "<%=WebUtils.escJS(review.description)%>",
+                        <%=WebUtils.escJS(review.name)%>,
+                        <%=WebUtils.escJS(review.description)%>,
                         <%=review.rating%>,
-                        <%=review.reviewImagePath != null ? "\"" + WebUtils.escJS(review.reviewImagePath) + "\"" : "null"%>,
-                        "<%=WebUtils.escJS(review.timeAgo)%>",
+                        <%=review.reviewImagePath != null ? WebUtils.escJS(review.reviewImagePath) : "null"%>,
+                        <%=WebUtils.escJS(review.timeAgo)%>,
                         <%=review.reviewerId%>,
-                        <%=review.reviewerName != null ? "\"" + WebUtils.escJS(review.reviewerName) + "\"" : "null"%>,
-                        <%=review.reviewerImagePath != null ? "\"" + WebUtils.escJS(review.reviewerImagePath) + "\"" : "null"%>,
+                        <%=review.reviewerName != null ? WebUtils.escJS(review.reviewerName) : "null"%>,
+                        <%=review.reviewerImagePath != null ? WebUtils.escJS(review.reviewerImagePath) : "null"%>,
                         true,
-                        "${pageContext.request.contextPath}"
+                        "${pageContext.request.contextPath}",
+                        true
                     );
                 </script>
             <%

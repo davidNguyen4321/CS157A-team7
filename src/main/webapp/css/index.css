@@ -705,6 +705,12 @@ nav.main-nav {
   justify-content: center;
   font-size: 0.875rem;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+img.mini-pic {
+  object-fit: cover;
+  display: block;
 }
 
 .mini-pic img {
@@ -1058,6 +1064,13 @@ nav.main-nav {
   overflow: hidden;
 }
 
+.review-text.full-text {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+}
+
 .review-footer {
   margin-top: auto;
   padding-top: 0.5rem;
@@ -1071,9 +1084,10 @@ nav.main-nav {
 .review-meta {
   width: 100%;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.25rem 0.5rem;
   font-size: 0.75rem;
   color: var(--muted-foreground);
 }

@@ -10,7 +10,8 @@ function createElementWithClass(tag, className, textContent) {
 
 async function addReviewCard(containerId, recipeId, recipeName,
         reviewDescription, rating, reviewImagePath, timeAgo,
-        reviewerId, userName, userImagePath, showUser, contextPath) {
+        reviewerId, userName, userImagePath, showUser, contextPath,
+        fullText = false) {
     contextPath = contextPath || "";
         
     const container = document.getElementById(containerId);
@@ -37,7 +38,9 @@ async function addReviewCard(containerId, recipeId, recipeName,
 
     const reviewBody = createElementWithClass("div", "review-body");
     const titleP = createElementWithClass("p", "review-title", recipeName);
-    const textP = createElementWithClass("p", "review-text", reviewDescription);
+    
+    const textClass = fullText ? "review-text full-text" : "review-text";
+    const textP = createElementWithClass("p", textClass, reviewDescription);
 
     const reviewFooter = createElementWithClass("div", "review-footer");
 

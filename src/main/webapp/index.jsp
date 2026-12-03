@@ -655,32 +655,34 @@
 		               </div>
 		               <a class="see-all-link" href="${pageContext.request.contextPath}/see_all.jsp?list=reviews-for-you">See all &rarr;</a>
 		           </div>
-	               <div id="reviewsScrollRow" class="preview-row">
-	                   <%
-						if (dbConnection != null) {
-						    for (ReviewItem review : ReviewListDAO.findByRecipeAuthorId(sessionUserId, 4, dbConnection, sessionUserTimezone)) {
-						%>
-						    <script>
-						        addReviewCard(
-						            "reviewsScrollRow",
-						            <%=review.recipeId%>,
-						            "<%=WebUtils.escJS(review.recipeName)%>",
-						            "<%=WebUtils.escJS(review.description)%>",
-						            <%=review.rating%>,
-						            <%=review.reviewImagePath != null ? "\"" + WebUtils.escJS(review.reviewImagePath) + "\"" : "null"%>,
-						            "<%=WebUtils.escJS(review.timeAgo)%>",
-						            <%=review.reviewerId%>,
-						            <%=review.reviewerName != null ? "\"" + WebUtils.escJS(review.reviewerName) + "\"" : "null"%>,
-						            <%=review.reviewerImagePath != null ? "\"" + WebUtils.escJS(review.reviewerImagePath) + "\"" : "null"%>,
-						            true,
-						            "${pageContext.request.contextPath}"
-						        );
-						    </script>
-						<%
-						    }
-						}
-						%>
-	               </div>
+					<div id="reviewsScrollRow" class="preview-row"></div>
+					<%
+					if (dbConnection != null) {
+					    List<ReviewItem> reviews = ReviewListDAO.findByRecipeAuthorId(sessionUserId, 4, dbConnection, sessionUserTimezone);
+					    if (!reviews.isEmpty()) {
+					%>
+					    <script>
+					    <% for (ReviewItem review : reviews) { %>
+					        addReviewCard(
+					            "reviewsScrollRow",
+					            <%=review.recipeId%>,
+					            <%=WebUtils.escJS(review.recipeName)%>,
+					            <%=WebUtils.escJS(review.description)%>,
+					            <%=review.rating%>,
+					            <%=WebUtils.escJS(review.reviewImagePath)%>,
+					            <%=WebUtils.escJS(review.timeAgo)%>,
+					            <%=review.reviewerId%>,
+					            <%=WebUtils.escJS(review.reviewerName)%>,
+					            <%=WebUtils.escJS(review.reviewerImagePath)%>,
+					            true,
+					            "${pageContext.request.contextPath}"
+					        );
+					    <% } %>
+					    </script>
+					<%
+					    }
+					}
+					%>
 	           </section>
 	
 	           	<!-- Your Most Popular -->

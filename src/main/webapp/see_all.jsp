@@ -120,7 +120,9 @@
 
     <div class="full-list-header">
         <h1><%= WebUtils.esc(title) %></h1>
-        <a href="<%= backUrl %>"><%= backLabel %></a>
+        <a class="back-link" href="<%= backUrl %>"><%= backLabel %>
+        	<span class="back-arrow" aria-hidden="true">&rarr;</span>
+        </a>
     </div>
 
 <% if (showReviews) { %>
@@ -143,7 +145,11 @@
                     <% } %>
                     <h2 class="full-review-title"><%= WebUtils.esc(cardTitle) %></h2>
                     <p class="full-review-description"><%= WebUtils.esc(review.description != null ? review.description : "") %></p>
-                    <div class="full-review-footer">
+                    <div class="full-review-footer" style="justify-content: left; align-items: center;">
+                    	<img class="mini-pic" src="<%= ctx %><%= WebUtils.esc(review.reviewerImagePath) %>" alt="Author photo">
+                    	<span class="author-name"><%=WebUtils.esc(review.reviewerName)%></span>
+                    </div>
+                    <div class="full-review-footer" style="border-top: 0px;">
                         <div class="card-rating">
                             <span class="stars" style="--rating: <%= review.rating %>;"
                                   aria-label="<%= review.rating %> out of 5 stars"></span>
@@ -170,9 +176,11 @@
                 { showUser: <%= showUser %>, rank: <%= rank %> },
                 false
             ).then(function(recipes) {
-                if (recipes.length === 0) {
-                    document.getElementById("allRecipesGrid").innerHTML = "<p><%= WebUtils.escJS(emptyText) %></p>";
-                }
+            	if (recipes.length === 0) {
+            	    const p = document.createElement("p");
+            	    p.textContent = <%= WebUtils.escJS(emptyText) %>;
+            	    document.getElementById("allRecipesGrid").appendChild(p);
+            	}
             });
         </script>
     <% } %>
