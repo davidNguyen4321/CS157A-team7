@@ -146,8 +146,16 @@
                     <h2 class="full-review-title"><%= WebUtils.esc(cardTitle) %></h2>
                     <p class="full-review-description"><%= WebUtils.esc(review.description != null ? review.description : "") %></p>
                     <div class="full-review-footer" style="justify-content: left; align-items: center;">
-                    	<img class="mini-pic" src="<%= ctx %><%= WebUtils.esc(review.reviewerImagePath) %>" alt="Author photo">
-                    	<span class="author-name"><%=WebUtils.esc(review.reviewerName)%></span>
+                    	<% if (review.reviewerImagePath != null && !review.reviewerImagePath.trim().isEmpty()) { %>
+                    		<img class="mini-pic" src="<%= ctx %><%= WebUtils.esc(review.reviewerImagePath) %>" alt="Author photo">
+                    	<% } else { %>
+                    		<img class="mini-pic" src="<%= ctx %>/images/users/user-placeholder.png" alt="Author photo">
+						<% } %>
+                    	<% if (WebUtils.esc(review.reviewerName) != null && !WebUtils.esc(review.reviewerName).trim().isEmpty()) { %>
+							<span class="author-name"><%=WebUtils.esc(review.reviewerName)%></span>
+                    	<% } else { %>
+                    		<span class="author-name">Anonymous</span>
+                    	<% } %>
                     </div>
                     <div class="full-review-footer" style="border-top: 0px;">
                         <div class="card-rating">
