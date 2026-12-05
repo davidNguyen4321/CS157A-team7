@@ -33,7 +33,7 @@ public class RecipeSuggestRequest {
         this.field = ParamSecurity.requireText("field", b.field, 20);
 
         if (field != null && !ParamSecurity.isField(field)) {
-        	throw new ServletParamException(HttpServletResponse.SC_BAD_REQUEST, "invalid field" + field);
+        	throw new ServletParamException(HttpServletResponse.SC_BAD_REQUEST, "invalid field " + field);
         }
     }
 

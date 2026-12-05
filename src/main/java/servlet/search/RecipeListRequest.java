@@ -33,6 +33,12 @@ public class RecipeListRequest {
         this.ranges = mapper.readValue(parameterMap.get("ranges"), new TypeReference<Map<String, Map<String, Double>>>() {});
         this.options = mapper.readValue(parameterMap.get("options"), new TypeReference<Map<String, Boolean>>() {});
         
+        ParamSecurity.requireNotNull("sortOptions", sortOptions);
+        ParamSecurity.requireNotNull("filterIds", filterIdMap);
+        ParamSecurity.requireNotNull("tolerances", tolerances);
+        ParamSecurity.requireNotNull("ranges", ranges);
+        ParamSecurity.requireNotNull("options", options);
+        
         ParamSecurity.requireInt("Ingredient tolerance", tolerances.get("Ingredient"), 0, Integer.MAX_VALUE);
         
         ParamSecurity.validateParams("filterIds", this.filterIdMap, new String[] {
@@ -48,6 +54,7 @@ public class RecipeListRequest {
         });
         
         for (Map.Entry<String, Integer[]> entry : filterIdMap.entrySet()) {
+        	ParamSecurity.requireNotNull(entry.getKey(), entry.getValue());
             for (Integer id : entry.getValue()) {
                 ParamSecurity.requireNotNull(entry.getKey() + " id", id);
             }

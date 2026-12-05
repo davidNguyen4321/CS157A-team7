@@ -58,7 +58,7 @@ public class RecipeCreateRequest {
 
     private void validate() {
         if (course != null && !ParamSecurity.isCourse(course)) {
-        	throw new ServletParamException(HttpServletResponse.SC_BAD_REQUEST, "invalid course" + course);
+        	throw new ServletParamException(HttpServletResponse.SC_BAD_REQUEST, "invalid course " + course);
         }
         
         List<Integer> ids = new ArrayList<>();

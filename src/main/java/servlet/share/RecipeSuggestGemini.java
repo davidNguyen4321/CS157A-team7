@@ -4,6 +4,10 @@ import servlet.dropdown.DropdownItem;
 import servlet.security.ParamSecurity;
 import util.GeminiClient;
 
+import servlet.dropdown.DropdownDAO;
+
+import database.TableConfig;
+
 import java.sql.Connection;
 
 import java.util.ArrayList;
@@ -17,8 +21,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class RecipeSuggestGemini {
     private static final ObjectMapper MAPPER = new ObjectMapper();
-    private static final RecipeSuggestDAO DAO = new RecipeSuggestDAO();
-
+    private static final DropdownDAO dropdownDAO = new DropdownDAO();
+    
     private static final String SCHEMA = """
         {"type":"OBJECT","properties":{
           "description":{"type":"STRING"},
@@ -33,10 +37,10 @@ public class RecipeSuggestGemini {
     public static RecipeSuggestResponse fill(RecipeSuggestRequest req, Connection db) throws Exception {
     	String field = req.getField();
 
-    	Map<Integer, DropdownItem> ingredients = DAO.options("ingredients", "ingredient_id", "ingredient_name", null, db);
-    	Map<Integer, DropdownItem> appliances = field.equals("appliances") ? DAO.options("appliances", "appliance_id", "appliance_name", null, db) : Map.of();
-    	Map<Integer, DropdownItem> cuisines   = field.equals("cuisines")   ? DAO.options("cuisines", "cuisine_id", "cuisine_name", null, db) : Map.of();
-    	Map<Integer, DropdownItem> dishTypes  = field.equals("dishTypes")  ? DAO.options("dish_types", "dish_type_id", "dish_type_name", null, db) : Map.of();
+    	Map<Integer, DropdownItem> ingredients = dropdownDAO.all(TableConfig.INGREDIENTS, db);
+    	Map<Integer, DropdownItem> appliances  = field.equals("appliances") ? dropdownDAO.all(TableConfig.APPLIANCES, db) : Map.of();
+    	Map<Integer, DropdownItem> cuisines    = field.equals("cuisines")   ? dropdownDAO.all(TableConfig.CUISINES, db)   : Map.of();
+    	Map<Integer, DropdownItem> dishTypes   = field.equals("dishTypes")  ? dropdownDAO.all(TableConfig.DISH_TYPES, db) : Map.of();
 
         StringBuilder p = new StringBuilder();
         p.append("You help fill in details for a recipe on a cooking website. ")

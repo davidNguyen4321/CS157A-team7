@@ -12,7 +12,7 @@ public final class Loggers {
     
     public static String describe(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
-        int userId = (session == null) ? null : (Integer) session.getAttribute("userId");
+        Integer userId = (session == null) ? null : (Integer) session.getAttribute("userId");
 
         return request.getMethod() + " " + request.getRequestURI()
              + " from " + request.getRemoteAddr()

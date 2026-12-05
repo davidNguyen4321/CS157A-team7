@@ -1,14 +1,20 @@
 package servlet.manage;
 
 import util.SqlBuilder;
-import java.sql.*;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
+
+import database.TableConfig;
 import jakarta.servlet.http.HttpServletResponse;
 import servlet.security.ServletParamException;
 
 public class ManageDAO {
 
-	public int add(ManageConfig c, String name, String description, Connection db) {
+	public int add(TableConfig c, String name, String description, Connection db) {
 	    SqlBuilder sb = new SqlBuilder();
 	    sb.addString("INSERT INTO " + c.table() + " (" + c.nameCol() + ", " + c.descCol() + ") VALUES (?, ?)")
 	      .addParam(name).addParam(description);
@@ -22,7 +28,7 @@ public class ManageDAO {
 	    }
 	}
 
-    public int delete(ManageConfig c, List<Integer> ids, Connection db) {
+    public int delete(TableConfig c, List<Integer> ids, Connection db) {
         SqlBuilder sb = new SqlBuilder();
         sb.addString("DELETE FROM " + c.table() + " WHERE " + c.idCol() + " IN (")
           .addManyInts(ids)
