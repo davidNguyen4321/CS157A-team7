@@ -57,7 +57,7 @@ public class RecipeCreateDAO {
                 	    ps.setInt(1, recipeId);
                 	    ps.setInt(2, line.id);
                 	    ps.setObject(3, line.amount);
-                	    ps.setObject(4, (line.unit == null || line.unit.isBlank()) ? null : line.unit.strip());
+                	    ps.setObject(4, line.unit);
                 	    ps.addBatch();
                 	}
                     ps.executeBatch();

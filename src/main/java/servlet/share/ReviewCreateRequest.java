@@ -2,14 +2,13 @@ package servlet.share;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import jakarta.servlet.http.HttpServletResponse;
-import servlet.security.ServletParamException;
+import servlet.security.ParamSecurity;
 
 public class ReviewCreateRequest {
 
-    private static final ObjectMapper mapper =
-        new ObjectMapper();
+    private static final ObjectMapper mapper = new ObjectMapper();
 
+    // Shape of the JSON body, only used for parsing
     private static class Body {
         public Integer recipeId;
         public String name;
@@ -24,58 +23,16 @@ public class ReviewCreateRequest {
 
     public ReviewCreateRequest(String body) throws java.io.IOException {
         Body b = mapper.readValue(body, Body.class);
+        ParamSecurity.requireNotNull("body", b);
 
-        if (b == null) {
-            bad("body");
-        }
-
-        this.recipeId = b.recipeId;
-        this.name = b.name == null ? "" : b.name.strip();
-        this.description =
-            b.description == null ? "" : b.description.strip();
-        this.rating = b.rating;
-
-        validate();
+        this.recipeId    = ParamSecurity.requireInt("recipeId", b.recipeId, 1, Integer.MAX_VALUE);
+        this.name        = ParamSecurity.requireText("name", b.name, 100);
+        this.description = ParamSecurity.requireText("description", b.description, 2000);
+        this.rating      = ParamSecurity.requireInt("rating", b.rating, 1, 5);
     }
 
-    private void validate() {
-        if (recipeId == null || recipeId < 1) {
-            bad("recipeId");
-        }
-
-        if (name.isEmpty() || name.length() > 100) {
-            bad("name");
-        }
-
-        if (description.isEmpty() || description.length() > 2000) {
-            bad("description");
-        }
-
-        if (rating == null || rating < 1 || rating > 5) {
-            bad("rating");
-        }
-    }
-
-    private static void bad(String field) {
-        throw new ServletParamException(
-            HttpServletResponse.SC_BAD_REQUEST,
-            "Invalid " + field + " in review create request"
-        );
-    }
-
-    public Integer getRecipeId() {
-        return recipeId;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public Integer getRating() {
-        return rating;
-    }
+    public Integer getRecipeId() { return recipeId; }
+    public String getName() { return name; }
+    public String getDescription() { return description; }
+    public Integer getRating() { return rating; }
 }

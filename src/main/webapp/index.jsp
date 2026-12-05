@@ -782,7 +782,7 @@
 			      <div class="share-field">
 			        <div class="share-field-head"><h3>Total minutes</h3>
 			          <button type="button" class="genie-btn" data-genie="totalMinutes">✨ Let Recipe Genie estimate</button></div>
-			        <input id="shareMinutes" type="number" min="1" max="10080">
+			        <input id="shareMinutes" type="number" min="1" max="10000">
 			      </div>
 			
 			      <div class="share-field">
@@ -882,7 +882,7 @@
 			                name: val('shareName'),
 			                instructions: val('shareInstructions'),
 			                ingredientIds: filterIds.get('Ingredient'),
-			                fields: [field]
+			                field: field
 			            })
 			        });
 			        if (!res.ok) throw new Error('suggest failed');
@@ -1030,7 +1030,7 @@
            	</script>
            	<%
            	} else {
-            %> <!-- Fallback: library (also the final option) -->
+            %> <!-- Library -->
            	<div id="library" class="sections-container">
 	        	<section>
 		               	<div>

@@ -1,54 +1,44 @@
 package servlet.share;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
-import java.util.Set;
 
 import jakarta.servlet.http.HttpServletResponse;
 
 import servlet.security.ServletParamException;
+import servlet.security.ParamSecurity;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class RecipeSuggestRequest {
     private static final ObjectMapper mapper = new ObjectMapper();
-    private static final Set<String> FIELDS = Set.of("description", "totalMinutes", "course", "ingredients", "appliances", "cuisines", "dishTypes");
 
+    // Shape of the JSON body, only used for parsing
     private static class Body {
-        public String name, instructions;
+        public String name, instructions, field;
         public List<Integer> ingredientIds;
-        public Set<String> fields;
     }
 
-    private final String name, instructions;
+    private final String name, instructions, field;
     private final List<Integer> ingredientIds;
-    private final Set<String> fields;
 
     public RecipeSuggestRequest(String body) throws IOException {
         Body b = mapper.readValue(body, Body.class);
-        if (b == null) throw new ServletParamException(HttpServletResponse.SC_BAD_REQUEST, "Invalid recipe suggest request");
+        ParamSecurity.requireNotNull("body", b);
 
-        this.name = b.name == null ? "" : b.name.strip();
-        this.instructions = b.instructions == null ? "" : b.instructions.strip();
-        this.ingredientIds = b.ingredientIds == null ? new ArrayList<>() : b.ingredientIds;
-        this.fields = b.fields == null ? new HashSet<>() : b.fields;
+        String cleanName = ParamSecurity.optionalText("name", b.name, 100);
+        this.name = cleanName == null ? "" : cleanName;
+        this.instructions = ParamSecurity.requireText("instructions", b.instructions, 10000);
+        this.ingredientIds = ParamSecurity.idList("ingredientIds", b.ingredientIds, 0, 100);
+        this.field = ParamSecurity.requireText("field", b.field, 20);
 
-        validate();
-    }
-
-    private void validate() {
-        if (name.length() > 100 || instructions.isEmpty() || instructions.length() > 10000
-                || fields.isEmpty() || !FIELDS.containsAll(fields)
-                || ingredientIds.size() > 100 || ingredientIds.stream().anyMatch(Objects::isNull)) {
-            throw new ServletParamException(HttpServletResponse.SC_BAD_REQUEST, "Invalid recipe suggest request");
+        if (field != null && !ParamSecurity.isField(field)) {
+        	throw new ServletParamException(HttpServletResponse.SC_BAD_REQUEST, "invalid field" + field);
         }
     }
 
     public String getName() { return name; }
     public String getInstructions() { return instructions; }
+    public String getField() { return field; }
     public List<Integer> getIngredientIds() { return ingredientIds; }
-    public Set<String> getFields() { return fields; }
 }

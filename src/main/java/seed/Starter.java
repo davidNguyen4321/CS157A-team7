@@ -84,14 +84,14 @@ public class Starter {
 		        CREATE TABLE IF NOT EXISTS appliances (
 		        	appliance_id INT PRIMARY KEY AUTO_INCREMENT,
 		        	appliance_name VARCHAR(100) NOT NULL UNIQUE,
-		        	appliance_description TEXT NOT NULL
+		        	appliance_description TEXT NULL
 		        )
 		        """, // Not required in recipes, admin managed
 		        """
 		        CREATE TABLE IF NOT EXISTS ingredients (
 		            ingredient_id INT PRIMARY KEY AUTO_INCREMENT,
 		            ingredient_name VARCHAR(100) NOT NULL UNIQUE,
-		            ingredient_description TEXT NOT NULL,
+		            ingredient_description TEXT NULL,
 		         	base_ingredient_id INT NULL,
 		            FOREIGN KEY (base_ingredient_id) REFERENCES ingredients (ingredient_id) ON DELETE SET NULL
 		        )
@@ -100,7 +100,7 @@ public class Starter {
 		        CREATE TABLE IF NOT EXISTS dietary_restrictions (
 				    dietary_restriction_id INT PRIMARY KEY AUTO_INCREMENT,
 				    dietary_restriction_name VARCHAR(100) NOT NULL UNIQUE,
-				    dietary_restriction_description TEXT NOT NULL,
+				    dietary_restriction_description TEXT NULL,
 				    base_dietary_restriction_id INT NULL,
 				    FOREIGN KEY (base_dietary_restriction_id) REFERENCES dietary_restrictions (dietary_restriction_id) ON DELETE SET NULL
 				)
@@ -109,7 +109,7 @@ public class Starter {
 		        CREATE TABLE IF NOT EXISTS cuisines (
 		            cuisine_id INT PRIMARY KEY AUTO_INCREMENT,
 		            cuisine_name VARCHAR(100) NOT NULL UNIQUE,
-		            cuisine_description TEXT NOT NULL,
+		            cuisine_description TEXT NULL,
 		            base_cuisine_id INT NULL,
 		        	FOREIGN KEY (base_cuisine_id) REFERENCES cuisines (cuisine_id) ON DELETE SET NULL
 		        )
@@ -118,7 +118,7 @@ public class Starter {
 		        CREATE TABLE IF NOT EXISTS dish_types (
 				    dish_type_id INT PRIMARY KEY AUTO_INCREMENT,
 				    dish_type_name VARCHAR(100) NOT NULL UNIQUE,
-				    dish_type_description TEXT NOT NULL,
+				    dish_type_description TEXT NULL,
 				    base_dish_type_id INT NULL,
 				    FOREIGN KEY (base_dish_type_id) REFERENCES dish_types (dish_type_id) ON DELETE SET NULL
 				)

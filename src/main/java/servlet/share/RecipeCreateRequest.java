@@ -1,10 +1,11 @@
 package servlet.share;
 
 import java.io.IOException;
+import servlet.security.ParamSecurity;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 
 import jakarta.servlet.http.HttpServletResponse;
@@ -15,8 +16,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class RecipeCreateRequest {
     private static final ObjectMapper mapper = new ObjectMapper();
-    private static final Set<String> AI_FIELDS = Set.of("description", "totalMinutes", "course", "appliances", "cuisines", "dishTypes");
-    private static final double MAX_AMOUNT = 999.99; // amount is DECIMAL(5,2)
 
     // Shape of the JSON body, only used for parsing
     private static class Body {
@@ -41,49 +40,35 @@ public class RecipeCreateRequest {
 
     public RecipeCreateRequest(String body) throws IOException {
         Body b = mapper.readValue(body, Body.class);
-        if (b == null) bad("body");
+        ParamSecurity.requireNotNull("body", b);
 
-        this.name = b.name == null ? "" : b.name.strip();
-        this.instructions = b.instructions == null ? "" : b.instructions.strip();
-        this.description = (b.description == null || b.description.isBlank()) ? null : b.description.strip();
-        this.course = (b.course == null || b.course.isBlank()) ? null : b.course;
-        this.totalMinutes = b.totalMinutes;
-        this.ingredients = b.ingredients == null ? new ArrayList<>() : b.ingredients;
-        this.applianceIds = b.applianceIds == null ? new ArrayList<>() : b.applianceIds;
-        this.cuisineIds = b.cuisineIds == null ? new ArrayList<>() : b.cuisineIds;
-        this.dishTypeIds = b.dishTypeIds == null ? new ArrayList<>() : b.dishTypeIds;
-        this.aiFill = b.aiFill == null ? new HashSet<>() : b.aiFill;
+        this.name         = ParamSecurity.requireText("name", b.name, 100);
+        this.instructions = ParamSecurity.requireText("instructions", b.instructions, 10000);
+        this.description  = ParamSecurity.optionalText("description", b.description, 2000);
+        this.course       = ParamSecurity.optionalText("course", b.course, 50);
+        this.totalMinutes = ParamSecurity.optionalInt("totalMinutes", b.totalMinutes, 1, 10000);
+        this.applianceIds = ParamSecurity.idList("applianceIds", b.applianceIds, 0, 50);
+        this.cuisineIds   = ParamSecurity.idList("cuisineIds", b.cuisineIds, 0, 50);
+        this.dishTypeIds  = ParamSecurity.idList("dishTypeIds", b.dishTypeIds, 0, 50);
+        this.ingredients  = b.ingredients == null ? new ArrayList<>() : b.ingredients;
+        this.aiFill       = b.aiFill == null ? new HashSet<>() : b.aiFill;
 
         validate();
     }
 
     private void validate() {
-        if (name.isEmpty() || name.length() > 100) bad("name");
-        if (instructions.isEmpty() || instructions.length() > 10000) bad("instructions");
-        if (description != null && description.length() > 2000) bad("description");
-        if (totalMinutes != null && (totalMinutes < 1 || totalMinutes > 10080)) bad("totalMinutes");
-        if (course != null && !RecipeSuggestGemini.COURSES.contains(course)) bad("course");
-        if (!AI_FIELDS.containsAll(aiFill)) bad("aiFill");
-
-        if (ingredients.isEmpty() || ingredients.size() > 100) bad("ingredients");
-        Set<Integer> seen = new HashSet<>();
-        for (IngredientLine line : ingredients) {
-            if (line == null || line.id == null || !seen.add(line.id)) bad("ingredients");
-            if (line.amount != null && (!Double.isFinite(line.amount) || line.amount < 0.01 || line.amount > MAX_AMOUNT)) bad("ingredient amount");
-            if (line.unit != null && line.unit.strip().length() > 25) bad("ingredient unit");
+        if (course != null && !ParamSecurity.isCourse(course)) {
+        	throw new ServletParamException(HttpServletResponse.SC_BAD_REQUEST, "invalid course" + course);
         }
-
-        checkIds("applianceIds", applianceIds);
-        checkIds("cuisineIds", cuisineIds);
-        checkIds("dishTypeIds", dishTypeIds);
-    }
-
-    private static void checkIds(String field, List<Integer> ids) {
-        if (ids.size() > 50 || ids.stream().anyMatch(Objects::isNull) || new HashSet<>(ids).size() != ids.size()) bad(field);
-    }
-
-    private static void bad(String field) {
-        throw new ServletParamException(HttpServletResponse.SC_BAD_REQUEST, "Invalid " + field + " in recipe create request");
+        
+        List<Integer> ids = new ArrayList<>();
+        for (IngredientLine line : ingredients) {
+        	ParamSecurity.requireNotNull("ingredient line", line);
+            line.amount = ParamSecurity.optionalDouble("ingredient amount", line.amount, 0.01, 999.99);
+        	line.unit = ParamSecurity.optionalText("ingredient unit", line.unit, 25);
+        	ids.add(line.id);
+        }
+        ParamSecurity.idList("ingredients", ids, 1, 100);
     }
 
     public String getName() { return name; }

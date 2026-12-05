@@ -7,6 +7,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import java.util.List;
 import java.util.ArrayList;
 
 public class DropdownDAO {
@@ -19,14 +20,14 @@ public class DropdownDAO {
         String activeCol = config.activeCol();
         
         String searchTerm = requestInfo.getSearchTerm();
-        Integer[] excludeList = requestInfo.getExcludeList();
+        List<Integer> excludeList = requestInfo.getExcludeList();
 
         SqlBuilder sb = new SqlBuilder();
         sb.addString("SELECT " + idCol + ", " + nameCol); if (imageCol != null) sb.addString(", " + imageCol);
         sb.addString(" FROM " + table)
           .addString(" WHERE ");
         
-        if (excludeList.length > 0) {
+        if (!excludeList.isEmpty()) {
             sb.addString(idCol + " NOT IN (").addManyInts(excludeList).addString(")")
               .addString(" AND ");
         }

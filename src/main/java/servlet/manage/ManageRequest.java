@@ -2,34 +2,41 @@ package servlet.manage;
 
 import java.io.IOException;
 import java.util.List;
-import jakarta.servlet.http.HttpServletResponse;
-import servlet.security.ServletParamException;
+import servlet.security.ParamSecurity;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.JsonNode;
 
 public class ManageRequest {
     private static final ObjectMapper mapper = new ObjectMapper();
+    
+    // Shape of the JSON body, only used for parsing
+    private static class Body {
+        public String name, description;
+        public List<Integer> ids;
+    }
+
     private final String name, description;
     private final List<Integer> ids;
 
     public ManageRequest(String body) throws IOException {
-        JsonNode n = mapper.readTree(body);
-        this.name = n.hasNonNull("name") ? n.get("name").asText().trim() : null;
-        this.description = n.hasNonNull("description") ? n.get("description").asText().trim() : "";
-        this.ids = n.hasNonNull("ids") ? mapper.convertValue(n.get("ids"), new com.fasterxml.jackson.core.type.TypeReference<List<Integer>>() {}) : List.of();
+        Body b = mapper.readValue(body, Body.class);
+        ParamSecurity.requireNotNull("body", b);
+
+        this.name = b.name;
+        this.description = b.description;
+        this.ids = b.ids;
     }
 
+    // Only /Add calls these two
     public String requireName() {
-        if (name == null || name.isEmpty() || name.length() > 100)
-            throw new ServletParamException(HttpServletResponse.SC_BAD_REQUEST, "Name must be 1-100 characters");
-        if (description.length() > 2000)
-            throw new ServletParamException(HttpServletResponse.SC_BAD_REQUEST, "Description too long");
-        return name;
+        return ParamSecurity.requireText("name", name, 100);
     }
+
+    public String getDescription() {
+        return ParamSecurity.optionalText("description", description, 2000);
+    }
+
+    // Only /Delete calls this
     public List<Integer> requireIds() {
-        if (ids.isEmpty() || ids.size() > 100)
-            throw new ServletParamException(HttpServletResponse.SC_BAD_REQUEST, "Select 1-100 items");
-        return ids;
+        return ParamSecurity.idList("ids", ids, 1, 100);
     }
-    public String getDescription() { return description; }
 }
