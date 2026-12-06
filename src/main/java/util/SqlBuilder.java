@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 public class SqlBuilder {
     private StringBuilder sb;
-    private List<Object> sqlParams = new ArrayList<>();
+    private List<Object> sqlParams;
 	
 	public SqlBuilder() {
 		this.sb = new StringBuilder();

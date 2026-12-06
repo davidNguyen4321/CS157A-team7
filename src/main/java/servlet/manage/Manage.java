@@ -34,21 +34,21 @@ public class Manage extends HttpServlet {
         Connection dbConnection = DbAccess.getConnection();
 
         if (!UserDAO.isAdmin(sessionUserId, dbConnection)) {
-            throw new ServletParamException(HttpServletResponse.SC_FORBIDDEN, "Non-admin attempted " + request.getPathInfo());
+        	throw new ServletParamException(HttpServletResponse.SC_FORBIDDEN, "Non-admin attempted manage action");
         }
         
         String path = request.getPathInfo() == null ? "" : request.getPathInfo();   // e.g. /Ingredients/Add
         int split = path.lastIndexOf('/');
         TableConfig config = split > 0 ? CONFIGS.get(path.substring(0, split)) : null;
         String action = split > 0 ? path.substring(split) : "";
-        if (config == null) throw new ServletParamException(HttpServletResponse.SC_NOT_FOUND, "No manage config for " + path);
+        if (config == null) throw new ServletParamException(HttpServletResponse.SC_NOT_FOUND, "Unknown manage table");
 
         ManageRequest req = new ManageRequest(ParamSecurity.readRequestBody(request, 5000));
         int count;
         switch (action) {
             case "/Add"    -> count = manageDAO.add(config, req.requireName(), req.getDescription(), dbConnection);
             case "/Delete" -> count = manageDAO.delete(config, req.requireIds(), dbConnection);
-            default -> throw new ServletParamException(HttpServletResponse.SC_NOT_FOUND, "Unknown action " + action);
+            default -> throw new ServletParamException(HttpServletResponse.SC_NOT_FOUND, "Unknown manage action");
         }
         response.getWriter().write(mapper.writeValueAsString(Map.of("count", count)));
     }

@@ -11,20 +11,34 @@ import java.util.Set;
 
 public class RecipeCreateDAO {
 
-	public static int create(RecipeCreateRequest req, int authorId, Connection dbConnection) {
-	    Set<String> fill = req.getAiFill();
-	    String description = req.getDescription();
-	    Integer minutes = req.getTotalMinutes();
-	    String course = req.getCourse();
-	    List<Integer> appliances = req.getApplianceIds();
-	    List<Integer> cuisines = req.getCuisineIds();
-	    List<Integer> dishTypes = req.getDishTypeIds();
+	public static int create(RecipeCreateRequest requestInfo, int authorId, Connection dbConnection) {
+	    String name = requestInfo.getName();
+	    String description = requestInfo.getDescription();
+	    String instructions = requestInfo.getInstructions();
+	    String course = requestInfo.getCourse();
+	    Integer minutes = requestInfo.getTotalMinutes();
+	    List<RecipeCreateRequest.IngredientLine> ingredients = requestInfo.getIngredients();
+	    List<Integer> appliances = requestInfo.getApplianceIds();
+	    List<Integer> cuisines = requestInfo.getCuisineIds();
+	    List<Integer> dishTypes = requestInfo.getDishTypeIds();
+	    Set<String> fill = requestInfo.getAiFill();
 
         String sql = """
-            INSERT INTO recipes (recipe_name, recipe_description, instructions, total_minutes, course,
-                ai_gen_description, ai_gen_appliances, ai_gen_cuisines, ai_gen_dish_types, ai_gen_total_minutes, ai_gen_course, author_id)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """;
+            INSERT INTO recipes (
+        		recipe_name, 
+        		recipe_description, 
+        		instructions, 
+        		total_minutes, 
+        		course,
+                ai_gen_description, 
+                ai_gen_appliances, 
+                ai_gen_cuisines, 
+                ai_gen_dish_types, 
+                ai_gen_total_minutes, 
+                ai_gen_course, 
+                author_id
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """;
 
         try {
             boolean previousAutoCommit = dbConnection.getAutoCommit();
@@ -32,9 +46,9 @@ public class RecipeCreateDAO {
             try {
                 int recipeId;
                 try (PreparedStatement ps = dbConnection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-                    ps.setString(1, req.getName());
+                    ps.setString(1, name);
                     ps.setObject(2, description);
-                    ps.setString(3, req.getInstructions());
+                    ps.setString(3, instructions);
                     ps.setObject(4, minutes);
                     ps.setObject(5, course);
                     ps.setBoolean(6, fill.contains("description") && description != null);
@@ -53,7 +67,7 @@ public class RecipeCreateDAO {
 
                 try (PreparedStatement ps = dbConnection.prepareStatement(
                         "INSERT INTO recipes_cook_ingredients (recipe_id, ingredient_id, amount, amount_unit) VALUES (?, ?, ?, ?)")) {
-                	for (RecipeCreateRequest.IngredientLine line : req.getIngredients()) {
+                	for (RecipeCreateRequest.IngredientLine line : ingredients) {
                 	    ps.setInt(1, recipeId);
                 	    ps.setInt(2, line.id);
                 	    ps.setObject(3, line.amount);
