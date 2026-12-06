@@ -21,15 +21,6 @@ public class RecipeSuggest extends HttpServlet {
     public void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         RecipeSuggestRequest requestInfo = new RecipeSuggestRequest(ParamSecurity.readRequestBody(request, 30000));
 
-        String json;
-        try {
-            json = mapper.writeValueAsString(RecipeSuggestGemini.fill(requestInfo, DbAccess.getConnection()));
-        } catch (RuntimeException e) {
-            throw e;
-        } catch (Exception e) { // Gemini / network failures
-            throw new IOException("Recipe suggestion failed: " + e.getMessage(), e);
-        }
-
-        response.getWriter().write(json);
+        response.getWriter().write(mapper.writeValueAsString(RecipeSuggestGemini.fill(requestInfo, DbAccess.getConnection())));
     }
 }
