@@ -23,11 +23,15 @@ public final class GeminiClient {
         String apiKey = System.getenv("GEMINI_API_KEY");
         if (apiKey == null || apiKey.isBlank()) throw new IllegalStateException("GEMINI_API_KEY is not set");
 
+        /**
+           {"contents":[{"parts":[{"text":"..."}]}],
+ 			"generationConfig":{"responseMimeType":"application/json","responseSchema":{...}}}
+         */
         ObjectNode body = MAPPER.createObjectNode();
         body.putArray("contents").addObject().putArray("parts").addObject().put("text", prompt);
-        ObjectNode config = body.putObject("generationConfig");
-        config.put("responseMimeType", "application/json");
-        config.set("responseSchema", responseSchema);
+        body.putObject("generationConfig")
+            .put("responseMimeType", "application/json")
+            .set("responseSchema", responseSchema);
 
         HttpRequest request = HttpRequest.newBuilder(URI.create(URL))
             .timeout(Duration.ofSeconds(20))
@@ -38,13 +42,10 @@ public final class GeminiClient {
 
         HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() != 200) {
-            String detail = response.body() == null ? "" : response.body().replaceAll("\\s+", " ");
-            throw new IOException("Gemini returned HTTP " + response.statusCode()
-                + (detail.length() > 300 ? " " + detail.substring(0, 300) : " " + detail));
+            throw new IOException("Gemini returned HTTP " + response.statusCode() + ": " + response.body());
         }
         
-        String text = MAPPER.readTree(response.body())
-            .path("candidates").path(0).path("content").path("parts").path(0).path("text").asText(null);
+        String text = MAPPER.readTree(response.body()).path("candidates").path(0).path("content").path("parts").path(0).path("text").asText(null);
         if (text == null) throw new IOException("Gemini returned no content");
         return MAPPER.readTree(text);
     }

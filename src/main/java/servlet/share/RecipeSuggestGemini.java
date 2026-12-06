@@ -28,13 +28,13 @@ public class RecipeSuggestGemini {
     
     private static final String SCHEMA = """
         { "type":"OBJECT","properties": {
-		     "description":		{"type":"STRING"},
-		     "totalMinutes":	{"type":"INTEGER"},
-		     "course":			{"type":"STRING","enum":["Main Course","Appetizer / Side","Dessert"]},
-		     "ingredients": {"type":"ARRAY","items":{"type":"INTEGER"}},
-			 "appliances":  {"type":"ARRAY","items":{"type":"INTEGER"}},
-			 "cuisines":    {"type":"ARRAY","items":{"type":"INTEGER"}},
-			 "dishTypes":   {"type":"ARRAY","items":{"type":"INTEGER"}}
+		     "description":	 {"type":"STRING"},
+		     "totalMinutes": {"type":"INTEGER"},
+		     "course": 		 {"type":"STRING","enum":[%s]},
+		     "ingredients":  {"type":"ARRAY","items":{"type":"INTEGER"}},
+			 "appliances":   {"type":"ARRAY","items":{"type":"INTEGER"}},
+			 "cuisines":     {"type":"ARRAY","items":{"type":"INTEGER"}},
+			 "dishTypes":    {"type":"ARRAY","items":{"type":"INTEGER"}}
 		}}
     """.formatted(ParamSecurity.COURSES.stream().map(c -> "\"" + c + "\"").collect(Collectors.joining(",")));
     

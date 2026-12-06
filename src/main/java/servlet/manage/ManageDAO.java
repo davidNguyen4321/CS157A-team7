@@ -21,22 +21,23 @@ public class ManageDAO {
 
 	    try (PreparedStatement ps = sb.build(db)) {
 	        return ps.executeUpdate();
-	    } catch (SQLIntegrityConstraintViolationException dup) {
+	    } 
+	    catch (SQLIntegrityConstraintViolationException dup) {
 	        throw new ServletParamException(HttpServletResponse.SC_CONFLICT, c.table() + " name already exists");
-	    } catch (SQLException e) {
+	    } 
+	    catch (SQLException e) {
 	        throw new RuntimeException(c.table() + " add failed: " + e.getMessage(), e);
 	    }
 	}
 
     public int delete(TableConfig c, List<Integer> ids, Connection db) {
         SqlBuilder sb = new SqlBuilder();
-        sb.addString("DELETE FROM " + c.table() + " WHERE " + c.idCol() + " IN (")
-          .addManyInts(ids)
-          .addString(")");
+        sb.addString("DELETE FROM " + c.table() + " WHERE " + c.idCol() + " IN (").addManyInts(ids).addString(")");
 
         try (PreparedStatement ps = sb.build(db)) {
-            return ps.executeUpdate();   // the DB removes the relation rows via ON DELETE CASCADE
-        } catch (SQLException e) {
+            return ps.executeUpdate(); 
+        } 
+        catch (SQLException e) {
             throw new RuntimeException(c.table() + " delete failed: " + e.getMessage(), e);
         }
     }

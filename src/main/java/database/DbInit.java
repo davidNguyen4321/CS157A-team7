@@ -46,14 +46,16 @@ public class DbInit implements ServletContextListener {
             Driver driver = drivers.nextElement();
             try {
                 DriverManager.deregisterDriver(driver);
-            } catch (Exception ex) {
+            } 
+            catch (Exception ex) {
                 ex.printStackTrace();
             }
         }
         
         try {
             AbandonedConnectionCleanupThread.checkedShutdown();
-        } catch (Exception ex) {
+        } 
+        catch (Exception ex) {
             ex.printStackTrace();
         }
     }
