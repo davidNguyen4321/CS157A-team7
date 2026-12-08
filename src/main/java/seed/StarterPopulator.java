@@ -332,7 +332,7 @@ public class StarterPopulator {
 				    ('Paleo', 'A low-carb diet based on whole foods presumed to have been eaten by early humans, excluding grains, legumes, and dairy.', 10);
 				""",
 				"""
-				INSERT INTO recipes (recipe_name, recipe_image_path, recipe_description, recipe_active_timestamp, recipe_remove_timestamp, recipe_status, instructions, total_minutes, course, ai_gen_description, ai_gen_appliances, ai_gen_cuisines, ai_gen_dish_types, ai_gen_total_minutes, ai_gen_course, author_id) VALUES
+				INSERT INTO recipes (recipe_name, recipe_image_path, recipe_description, recipe_active_timestamp, recipe_remove_timestamp, recipe_status, instructions, total_minutes, course, ai_gen_description, ai_gen_ingredients, ai_gen_appliances, ai_gen_cuisines, ai_gen_dish_types, ai_gen_total_minutes, ai_gen_course, author_id) VALUES
 					( 
 						'Comforting Vegan Congee for Stomach Relief',
 						'/images/recipes/comforting_congee.jpg',
@@ -341,7 +341,7 @@ public class StarterPopulator {
 				        NULL,
 				        'Active',
 						'1. Add rice to inner pot and wash and drain twice with tap water. \n2. Add 5 cups of filtered water. \n3. Wash and cut cabbage into thin strips, add to pot. \n4. Peel and cut nagaimo into small chunks, add to pot. \n5. Peel and cut ginger into thin strips, add to pot. \n6. Dice tofu, add to pot. \n7. Add salt and stir. \n8. Place pot in cooker, select porridge setting, press start.',
-						90, 'Main Course', FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, 1
+						90, 'Main Course', FALSE, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, 1
 					),
 					(
 						'Homemade Chocolate Chip Cookies',
@@ -351,7 +351,7 @@ public class StarterPopulator {
 				        NULL,
 				        'Active',
 						'1. Whisk together flour, baking soda, and salt in a medium bowl. \n2. Beat butter in a larger bowl, then beat in white and brown sugar until creamy. \n3. Add eggs into larger bowl one at a time, beating well after each, then stir in vanilla extract. \n4. Gradually mix dry ingredients from medium bowl into wet mixture in larger bowl. \n5. Fold in chocolate chips. \n6. Scoop rounded tablespoons of dough onto baking sheet, chill in fridge for 30 minutes. \n7. Start preheating oven to 350°F (175°C) after chilling for 15 minutes. \n8. Bake for 10 minutes, then sit in pan outside for 5 minutes. \n9. Cool on wire rack for 15 minutes.',
-						75, 'Dessert', TRUE, FALSE, FALSE, FALSE, FALSE, TRUE, 2
+						75, 'Dessert', TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, TRUE, 2
 					),
 					(
 						'Air-Fried Crispy Korean Beondegi',
@@ -361,7 +361,7 @@ public class StarterPopulator {
 				        NULL,
 				        'Active',
 						'1. Drain canned silkworm pupae. \n2. In a small bowl, evenly coat pupae with mixture of sesame oil, soy sauce, gochugaru, garlic powder, sugar, and salt. \n3. Preheat air fryer to 375°F (190°C) for 3 minutes. \n4. Spread the seasoned pupae in a single layer in the air fryer basket. \n5. Air fry for 9 minutes, shaking the basket every 3 minutes. \n6. Cool for a minute before serving. Enjoy!',
-						15, 'Appetizer / Side', TRUE, FALSE, TRUE, FALSE, TRUE, FALSE, 3
+						15, 'Appetizer / Side', TRUE, FALSE, FALSE, TRUE, FALSE, TRUE, FALSE, 3
 					),
 					(
 						'Toasted Sandwich with Egg, Cheese, and Veggies!',
@@ -371,7 +371,7 @@ public class StarterPopulator {
 				        NULL,
 				        'Active',
 						'1. Toast 2 slices of bread until golden. \n2. Wash lettuce leaves, slice tomatoes, season with pinch of salt and black pepper. \n3. Whisk eggs with pinch of salt in small bowl. \n4. Medium-heat skillet with oil, pour in whisked eggs, gently push with spatula to form soft curds. \n5. Gather cooked eggs, turn off heat, lay cheese slice on top to melt. \n6. Lay 1 toast slice on plate, top with lettuce, cheesy scrambled eggs, and tomatoes, and close with remaining toast slice.',
-						10, 'Main Course', TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, 1
+						10, 'Main Course', TRUE, TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, 1
 					),
 					(
 						'Deep Forest Smoothie',
@@ -381,7 +381,7 @@ public class StarterPopulator {
 				        NULL,
 				        'Active',
 						'1. Pour almond milk and avocado into bottom of blender pitcher. \n2. Layer in fresh spinach, berries and banana, ice. \n3. Start on low speed, gradually increasing to high until completely smooth and thick. \n4. Scoop into cup. Enjoy!',
-						5, NULL, TRUE, FALSE, FALSE, TRUE, TRUE, FALSE, NULL
+						5, NULL, TRUE, FALSE, FALSE, FALSE, TRUE, TRUE, FALSE, NULL
 					),
 					(
 						'Microwave Tomato Soup', 
@@ -391,7 +391,7 @@ public class StarterPopulator {
 				        NULL,
 				        'Active',
 						'1. Mix tomato puree and vegetable broth (1:2 ratio) together in a bowl \n2. Lightly mix diced onion, chopped garlic, salt, pepper, and olive oil. \n3. Microwave 2 minutes per cup.', 
-						NULL, 'Appetizer / Side', TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, NULL
+						NULL, 'Appetizer / Side', TRUE, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE, NULL
 					),
 					(
 						'Grilled Steak',
@@ -401,7 +401,7 @@ public class StarterPopulator {
 				        NULL,
 				        'Active',
 				        '1. Pat strip of steak completely dry with paper towels. \n2. Rub all over with a tiny bit of oil and season generously with salt and black pepper. \n3. Preheat your grill until coals are glowing hot with medium-high heat. \n4. Place the steak on the hot grill. Grill for about 3 minutes per side for medium-rare. \n5. Transfer from grill to plate, let it rest for 5 minutes before slicing and serving.',
-				        NULL, 'Main Course', FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 5
+				        NULL, 'Main Course', FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 5
 				    ),
 					(
 						'Sashimi Salad',
@@ -411,7 +411,7 @@ public class StarterPopulator {
 				        NULL,
 				        'Active',
 						'1. Wash and halve crisp romaine lettuce and grape tomatoes. Discard lettuce stem. \n2. In a small bowl, whisk soy sauce, rice vinegar, sesame oil, and wasabi paste until smooth. \n3. Toss the chopped romaine and grape tomatoes in a bowl and mix in half of dressing. \n4. Arrange thinly sliced sashimi-grade raw salmon on top of the greens. \n5. Drizzle remaining dressing over the fish and garnish with sesame seeds, green onion, and seaweed.',
-						10, 'Main Course', FALSE, FALSE, TRUE, TRUE, TRUE, FALSE, 6
+						10, 'Main Course', FALSE, TRUE, FALSE, TRUE, TRUE, TRUE, FALSE, 6
 					),
 					(
 						'Curry Rigatoni',
@@ -421,7 +421,7 @@ public class StarterPopulator {
 				        NULL,
 				        'Active',
 						'1. Boil 5 quarts of water with 1.5 tablespoons of salt, then add rigatoni and cook for 10 minutes, reserving 1/2 cup of starchy pasta water before draining. \n2. Heat oil in a deep skillet over medium heat and sauté diced onions and minced garlic until translucent. \n3. Stir in curry and chili flakes, toasting the spices for 30 seconds. \n4. Pour in coconut milk, simmering gently for 3 to 5 minutes until thickened. \n5. Add drained rigatoni and a splash of reserved pasta water, stirring until sauce fills the hollow tubes. \n6. Season with salt and pepper, garnish with fresh basil.',
-						30, 'Main Course', TRUE, TRUE, FALSE, TRUE, TRUE, FALSE, 7
+						30, 'Main Course', TRUE, TRUE, TRUE, FALSE, TRUE, TRUE, FALSE, 7
 					),
 					(
 						'Classic American Breakfast Sandwich',
@@ -431,7 +431,7 @@ public class StarterPopulator {
 						'2026-09-07 17:17:17',
 				        'Banned',
 						'1. Toast 2 slices of bread until golden. \n2. Wash lettuce leaves, slice tomatoes, season with pinch of salt and black pepper. \n3. Whisk eggs with pinch of salt in small bowl. \n4. Medium-heat skillet with oil, pour in whisked eggs, gently push with spatula to form soft curds. \n5. Gather cooked eggs, turn off heat, lay cheese slice on top to melt. \n6. Lay 1 toast slice on plate, top with lettuce, cheesy scrambled eggs, and tomatoes, and close with remaining toast slice.',
-						10, 'Main Course', FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 9
+						10, 'Main Course', FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 9
 					),
 					(
 						'Next Level Fusion: Curry Pasta!!!',
@@ -441,7 +441,7 @@ public class StarterPopulator {
 						'2026-09-08 19:19:19',
 				        'Banned',
 						'1. Boil 5 quarts of water with 1.5 tablespoons of salt, then add rigatoni and cook for 10 minutes, reserving 1/2 cup of starchy pasta water before draining. \n2. Heat oil in a deep skillet over medium heat and sauté diced onions and minced garlic until translucent. \n3. Stir in curry and chili flakes, toasting the spices for 30 seconds. \n4. Pour in coconut milk, simmering gently for 3 to 5 minutes until thickened. \n5. Add drained rigatoni and a splash of reserved pasta water, stirring until sauce fills the hollow tubes. \n6. Season with salt and pepper, garnish with fresh basil.',
-						30, 'Main Course', FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 9
+						30, 'Main Course', FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 9
 					);
 				""",
 				"""
@@ -504,7 +504,7 @@ public class StarterPopulator {
 				        'Raw Perfection',
 				        '/images/reviews/air_fried_insect.jpg',
 				        'As a predator who loves raw and wild food, these air-fried silkworm pupae hit the exact right spot. Delicious!',
-				        '2024-11-07 15:00:00',
+				        '2025-11-07 15:00:00',
 				        NULL,
 				        'Active',
 				        5, 3, 6
@@ -536,7 +536,8 @@ public class StarterPopulator {
 				        'Active',
 				        4, 7, 7
 				    );	    
-				""",
+				"""
+				/**
 				"""
 			    INSERT INTO reports (report_description, report_active_timestamp, report_status, reason, rejection_description, snapshot_name, snapshot_image_path, snapshot_description, snapshot_active_timestamp, accused_id, reporter_id, moderator_id) VALUES
 				    (
@@ -546,7 +547,7 @@ public class StarterPopulator {
 				        'Inappropriate Content',
 				        'Personal preferences do not constitute a violation of platform guidelines.',
 				        'Air-Fried Crispy Korean Beondegi',
-				        '/images/recipes/air_fried_insects.jpg',
+				        '/images/recipes/air_fried_insect.jpg',
 				        'A modern twist on a beloved South Korean street food staple. Silkworm pupae are air-fried to a satisfying crunch. Rich, nutty, and bursting with umami flavor—it is street food made effortlessly modern',
 				        '2024-03-03 23:23:23',
 				        3, 
@@ -681,7 +682,7 @@ public class StarterPopulator {
 				    );
 				""",
 				"""
-				INSERT INTO recipe_reports (snapshot_recipe_id, snapshot_appliances, snapshot_ingredients, snapshot_cuisines, snapshot_dish_types, snapshot_instructions, snapshot_total_minutes, snapshot_course, snapshot_ai_gen_description, snapshot_ai_gen_appliances, snapshot_ai_gen_cuisines, snapshot_ai_gen_dish_types, snapshot_ai_gen_total_minutes, snapshot_ai_gen_course, report_id) VALUES
+				INSERT INTO recipe_reports (snapshot_recipe_id, snapshot_appliances, snapshot_ingredients, snapshot_cuisines, snapshot_dish_types, snapshot_instructions, snapshot_total_minutes, snapshot_course, snapshot_ai_gen_description, snapshot_ai_gen_ingredients, snapshot_ai_gen_appliances, snapshot_ai_gen_cuisines, snapshot_ai_gen_dish_types, snapshot_ai_gen_total_minutes, snapshot_ai_gen_course, report_id) VALUES
 				    (
 				        3, 
 				        'Air Fryer', 
@@ -691,7 +692,7 @@ public class StarterPopulator {
 				        '1. Drain canned silkworm pupae. \n2. In a small bowl, evenly coat pupae with mixture of sesame oil, soy sauce, gochugaru, garlic powder, sugar, and salt. \n3. Preheat air fryer to 375°F (190°C) for 3 minutes. \n4. Spread the seasoned pupae in a single layer in the air fryer basket. \n5. Air fry for 9 minutes, shaking the basket every 3 minutes. \n6. Cool for a minute before serving. Enjoy!', 
 				        15, 
 				        'Appetizer / Side', 
-				        TRUE, FALSE, TRUE, FALSE, TRUE, FALSE, 
+				        TRUE, FALSE, FALSE, TRUE, FALSE, TRUE, FALSE,
 				        1 
 				    ),
 				    (
@@ -703,7 +704,7 @@ public class StarterPopulator {
 				        '1. Wash and halve crisp romaine lettuce and grape tomatoes. Discard lettuce stem. \n2. In a small bowl, whisk soy sauce, rice vinegar, sesame oil, and wasabi paste until smooth. \n3. Toss the chopped romaine and grape tomatoes in a bowl and mix in half of dressing. \n4. Arrange thinly sliced sashimi-grade raw salmon on top of the greens. \n5. Drizzle remaining dressing over the fish and garnish with sesame seeds, green onion, and seaweed.', 
 				        10, 
 				        'Main Course', 
-				        FALSE, FALSE, TRUE, TRUE, TRUE, FALSE, 
+				        FALSE, TRUE, FALSE, TRUE, TRUE, TRUE, FALSE,
 				        3 
 				    ),
 				    (
@@ -715,7 +716,7 @@ public class StarterPopulator {
 				        '1. Toast 2 slices of bread until golden. \n2. Wash lettuce leaves, slice tomatoes, season with pinch of salt and black pepper. \n3. Whisk eggs with pinch of salt in small bowl. \n4. Medium-heat skillet with oil, pour in whisked eggs, gently push with spatula to form soft curds. \n5. Gather cooked eggs, turn off heat, lay cheese slice on top to melt. \n6. Lay 1 toast slice on plate, top with lettuce, cheesy scrambled eggs, and tomatoes, and close with remaining toast slice.', 
 				        10, 
 				        'Main Course', 
-				        FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 
+				        FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE,
 				        5
 				    ),
 				    (
@@ -727,7 +728,7 @@ public class StarterPopulator {
 				        '1. Boil 5 quarts of water with 1.5 tablespoons of salt, then add rigatoni and cook for 10 minutes, reserving 1/2 cup of starchy pasta water before draining. \n2. Heat oil in a deep skillet over medium heat and sauté diced onions and minced garlic until translucent. \n3. Stir in curry and chili flakes, toasting the spices for 30 seconds. \n4. Pour in coconut milk, simmering gently for 3 to 5 minutes until thickened. \n5. Add drained rigatoni and a splash of reserved pasta water, stirring until sauce fills the hollow tubes. \n6. Season with salt and pepper, garnish with fresh basil.', 
 				        30, 
 				        'Main Course', 
-				        FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 
+				        FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 
 				        6
 				    );
 				""",
@@ -758,7 +759,7 @@ public class StarterPopulator {
 				        'N/A',
 				        NULL,
 				        6, -- VIOLATOR_ID: Sue Mei Pls
-				        2  -- REPORT_ID: Valerie Vance reporting Sue Mei Pls''s bio
+				        2  -- REPORT_ID: V	alerie Vance reporting Sue Mei Pls''s bio
 				    ),
 				    (
 				        'Copyright infringement regarding Classic American Breakfast Sandwich recipe.',
@@ -850,7 +851,7 @@ public class StarterPopulator {
 				        'Verified the account holder''s image was herself when she was little. The phrasing meant something else and does not strongly imply sexual attraction to children.',
 				        '2025-06-14 14:20:00',
 				        1, 
-				        1  
+				        2 
 				    ),
 				    (
 				        'Breakfast sandwiches are universal culinary concepts. Nobody owns the trademark or copyright to putting egg, cheese, and bacon between toasted bread.',
@@ -859,7 +860,7 @@ public class StarterPopulator {
 				        'The instructions were copied word for word, that is a copyright violation.',
 				        '2026-09-09 11:30:00',
 				        1, 
-				        2  
+				        3  
 				    ),
 				    (
 				        'I adapted this recipe from my own private restaurant notes. Fusion pasta dishes are common and this was an independent creation.',
@@ -868,7 +869,7 @@ public class StarterPopulator {
 				        NULL,
 				        '2026-09-10 16:00:00',
 				        1, 
-				        3  
+				        4
 				    ),
 				    (
 				        'I was merely giving an honest culinary critique. The review reflected my genuine reaction to the ingredients listed.',
@@ -877,7 +878,7 @@ public class StarterPopulator {
 				        'Review contained explicit profanity and direct personal attacks against other platform members, violating community standards.',
 				        '2026-09-15 10:15:00',
 				        1, 
-				        4  
+				        5
 				    ),
 				    (
 				        'I was frustrated and emotionally exaggerated my disappointment with the recipe. It was not meant to be taken literally.',
@@ -886,7 +887,7 @@ public class StarterPopulator {
 				        NULL,
 				        '2026-09-16 09:45:00',
 				        1,
-				        5 
+				        6
 				    ),
 				    (
 				        'My bio is satire aimed at hyper-sensitive reviewers. I did not single out any specific user by name.',
@@ -895,7 +896,7 @@ public class StarterPopulator {
 				        NULL,
 				        '2026-10-10 15:30:00',
 				        1, 
-				        6 
+				        7
 				    ),
 				    (
 				        'I submitted the report in good faith believing the dish violated basic health and safety standards for consumer recipes.',
@@ -904,7 +905,7 @@ public class StarterPopulator {
 				        'You did not say it was for health concern, rather you said it was because of personal dislike, reports of which are disruptive for moderation.',
 				        '2024-04-10 13:00:00',
 				        1,
-				        7 
+				        1
 				    ),
 				    (
 				        'I am a human user testing an automated recipe publishing assistant script to share quick home meals.',
@@ -934,6 +935,7 @@ public class StarterPopulator {
 				        10 
 				    );
 				"""
+				*/
 		};
 		
 		starter.executeAll(codeblocks);

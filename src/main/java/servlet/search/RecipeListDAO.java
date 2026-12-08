@@ -3,7 +3,6 @@ package servlet.search;
 import util.TimeFormatter;
 import util.SqlBuilder;
 
-import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -15,7 +14,7 @@ import java.util.ArrayList;
 public class RecipeListDAO {
 	private final RecursionDAO recursionDAO = new RecursionDAO();
 
-    public ArrayList<RecipeListItem> search(RecipeListRequest requestInfo, Connection dbConnection) throws IOException{
+    public ArrayList<RecipeListItem> search(RecipeListRequest requestInfo, Connection dbConnection) {
         Map<String, Integer[]> filterIdMap = requestInfo.getFilterIdMap();
 
         filterIdMap.put("Dietary Restriction",
@@ -91,6 +90,7 @@ public class RecipeListDAO {
         
         Map<String, Boolean> options = requestInfo.getOptions();
         if(!options.get("Ai Generated Description"))     sb.addString("AND ai_gen_description = FALSE ");
+        if(!options.get("Ai Generated Ingredients")) 	 sb.addString("AND ai_gen_ingredients = FALSE ");
         if(!options.get("Ai Generated Appliances"))      sb.addString("AND ai_gen_appliances = FALSE ");
         if(!options.get("Ai Generated Cuisines"))        sb.addString("AND ai_gen_cuisines = FALSE ");
         if(!options.get("Ai Generated Dish Types"))      sb.addString("AND ai_gen_dish_types = FALSE ");
@@ -219,7 +219,7 @@ public class RecipeListDAO {
         }
     }
         
-    private ArrayList<RecipeListItem> executeRecipeQuery(SqlBuilder sb, Connection dbConnection, String sessionUserTimezone) throws IOException {
+    private ArrayList<RecipeListItem> executeRecipeQuery(SqlBuilder sb, Connection dbConnection, String sessionUserTimezone) {
     	try (PreparedStatement ps = sb.build(dbConnection);
            	 ResultSet rs = ps.executeQuery()) {
            	

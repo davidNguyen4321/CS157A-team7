@@ -31,7 +31,8 @@ public class DbInit implements ServletContextListener {
     
     @Override
     public void contextDestroyed(ServletContextEvent e) {
-        Connection connection = DbAccess.getConnection();
+    	Connection connection = null;
+    	try { connection = DbAccess.getConnection(); } catch (IllegalStateException ignored) { }
         if(connection != null) {
         	try {
         		connection.close();

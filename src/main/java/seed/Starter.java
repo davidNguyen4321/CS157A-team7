@@ -151,6 +151,7 @@ public class Starter {
 		            total_minutes INT NULL,
 		            course ENUM('Main Course', 'Appetizer / Side', 'Dessert') NULL,
 		            ai_gen_description BOOLEAN NOT NULL,
+		            ai_gen_ingredients BOOLEAN NOT NULL,
 				    ai_gen_appliances BOOLEAN NOT NULL,
 				    ai_gen_cuisines BOOLEAN NOT NULL,
 				    ai_gen_dish_types BOOLEAN NOT NULL,
@@ -176,8 +177,9 @@ public class Starter {
 		        	FOREIGN KEY (reviewer_id) REFERENCES users (user_id),
 		        	UNIQUE (recipe_id, reviewer_id)
 		        )
-		        """, // Hard delete after 30 days or appeal rejection, anonymize after 30 days if user delete and choose this option
-		        """
+		        """ // Hard delete after 30 days or appeal rejection, anonymize after 30 days if user delete and choose this option
+		        /** 
+	            """
 		        CREATE TABLE IF NOT EXISTS reports (
 				    report_id INT PRIMARY KEY AUTO_INCREMENT,
 				    report_description TEXT NULL,
@@ -255,6 +257,7 @@ public class Starter {
 				    FOREIGN KEY (violation_id) REFERENCES violations (violation_id)
 		        )
 		        """ // Never deleted
+		        */
 		};
 		
 		executeAll(codeblocks);

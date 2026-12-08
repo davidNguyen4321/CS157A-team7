@@ -50,7 +50,7 @@ public class RecipeListRequest {
         });
             
         ParamSecurity.validateParams("options", this.options, new String[] {
-            "Ai Generated Description", "Ai Generated Appliances", "Ai Generated Cuisines", "Ai Generated Dish Types", "Ai Generated Cooking Minutes", "Ai Generated Courses"
+            "Ai Generated Description", "Ai Generated Ingredients", "Ai Generated Appliances", "Ai Generated Cuisines", "Ai Generated Dish Types", "Ai Generated Cooking Minutes", "Ai Generated Courses"
         });
         
         for (Map.Entry<String, Integer[]> entry : filterIdMap.entrySet()) {

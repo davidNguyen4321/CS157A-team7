@@ -23,8 +23,9 @@ public class RecipeCreateDAO {
 	        ai_gen_dish_types,
 	        ai_gen_total_minutes,
 	        ai_gen_course,
+	        ai_gen_ingredients,
 	        author_id
-	    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+	    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 	""";
 	
 	private static final String recipes_cook_ingredients_sql = """
@@ -107,7 +108,8 @@ public class RecipeCreateDAO {
             ps.setBoolean(9, aiFill.contains("dishTypes") && !dishTypes.isEmpty());
             ps.setBoolean(10, aiFill.contains("totalMinutes") && minutes != null);
             ps.setBoolean(11, aiFill.contains("course") && course != null);
-            ps.setInt(12, authorId);
+            ps.setBoolean(12, aiFill.contains("ingredients"));
+            ps.setInt(13, authorId);
             ps.executeUpdate();
 
             try (ResultSet rs = ps.getGeneratedKeys()) {

@@ -69,7 +69,6 @@ public class DropdownDAO {
     
     public Map<Integer, DropdownItem> all(TableConfig config, Connection dbConnection) {
     	SqlBuilder sb = selectFrom(config);
-        if (config.activeCol() != null) sb.addString(" WHERE " + config.activeCol() + " = 'Active'");
         sb.addString(" ORDER BY " + config.nameCol());
                 
         try (PreparedStatement ps = sb.build(dbConnection);

@@ -13,11 +13,6 @@ import java.util.ArrayList;
 
 public class ReviewListDAO {
 
-	// Reviews about one recipe (no limit)
-	public static List<ReviewItem> findByRecipeId(int recipeId, Connection dbConnection, String sessionUserTimezone) {
-	    return findByRecipeId(recipeId, null, dbConnection, sessionUserTimezone); // no limit
-	}
-
 	// Reviews about one recipe (recipe page)
 	public static List<ReviewItem> findByRecipeId(int recipeId, Integer limit, Connection dbConnection, String sessionUserTimezone) {
 		return find("recipe_id = ?", recipeId, limit, dbConnection, sessionUserTimezone);
@@ -38,8 +33,8 @@ public class ReviewListDAO {
         
         sb.addString("SELECT recipe_id, recipe_name, reviewer_id, review_name, review_description, rating, review_active_timestamp, review_image_path, user_name, user_image_path ")
           .addString("FROM reviews NATURAL JOIN recipes NATURAL LEFT JOIN (SELECT user_id AS reviewer_id, user_name, user_image_path FROM users) reviewers ")
-		  .addString("WHERE review_status = 'Active' AND " + condition + " ").addParam(id);
-        sb.addString("ORDER BY review_active_timestamp DESC ");
+		  .addString("WHERE review_status = 'Active' AND recipe_status = 'Active' AND " + condition).addParam(id);
+        sb.addString(" ORDER BY review_active_timestamp DESC ");
         if (limit != null) sb.addString("LIMIT ?").addParam(limit);
 
         try (PreparedStatement ps = sb.build(dbConnection);

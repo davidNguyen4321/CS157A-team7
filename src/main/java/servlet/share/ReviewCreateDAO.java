@@ -3,6 +3,10 @@ package servlet.share;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
+
+import jakarta.servlet.http.HttpServletResponse;
+import servlet.security.ServletParamException;
 
 public class ReviewCreateDAO {
 	private static final String reviews_sql = """
@@ -25,6 +29,9 @@ public class ReviewCreateDAO {
 
             ps.executeUpdate();
         } 
+        catch (SQLIntegrityConstraintViolationException e) {
+            throw new ServletParamException(HttpServletResponse.SC_CONFLICT, "already reviewed");
+        }
         catch (SQLException e) {
             throw new RuntimeException("Review creation failed: " + e.getMessage(), e);
         }

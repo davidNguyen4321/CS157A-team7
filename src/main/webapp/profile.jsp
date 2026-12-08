@@ -3,20 +3,17 @@
 <%@ page import="database.DbAccess" %>
 
 <%@ page import="util.WebUtils" %>
-<%@ page import="util.TimeFormatter" %>
 <%@ page import="auth.UserDAO" %>
 
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.time.LocalDateTime" %>
 
 <%@ page import="rendering.ReviewItem" %>
 <%@ page import="rendering.ReviewListDAO" %>
 <%@ page import="java.util.List" %>
 
 <%@ include file="/WEB-INF/fragments/auth_check.jspf" %>
-<%@ include file="/WEB-INF/fragments/auth_fetch.jspf" %>
 <%@ include file="/WEB-INF/fragments/recipe_card_maker.jspf" %>
 <%@ include file="/WEB-INF/fragments/review_card_maker.jspf" %>
 
@@ -96,7 +93,7 @@ if (!available) {
 			self.append(followImage);
 		}
 		
-	    followTimeout = null;
+	    let followTimeout = null;
 		function toggleFollow(self, followingID){
 			let url = "${pageContext.request.contextPath}/Toggle/Follow";
 		    clearTimeout(followTimeout);
@@ -116,7 +113,7 @@ if (!available) {
 		        }
 	        	let objects = await response.json(); // Creates a JSON object
 	        	toggleFollowElement(self, objects["status"]);
-		    }, 10);
+		    }, 250);
 		}
 		
 		function toggleFollowElement(self, toggleOnBoolean){
@@ -204,7 +201,7 @@ if (!available) {
                     <%=WebUtils.escJS(review.recipeName)%>,
                     <%=WebUtils.escJS(review.description)%>,
                     <%=review.rating%>,
-                    <%=review.reviewImagePath != null ? WebUtils.escJS(review.reviewImagePath) : "null"%>,
+                    <%=WebUtils.escJS(review.reviewImagePath)%>,
                     <%=WebUtils.escJS(review.timeAgo)%>,
                     <%=profileId%>,
                     null,

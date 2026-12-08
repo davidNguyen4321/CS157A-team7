@@ -49,8 +49,8 @@ public class ErrorHandlingFilter implements Filter {
             sendJsonError(response, HttpServletResponse.SC_BAD_REQUEST);
         }
     	catch (Exception e) { // SQL failures, bugs, etc
-            String message = Loggers.describe(request) + " => " + "Unexpected error: " + e.getMessage();
-    		Loggers.OPERATION.severe(message);
+            String message = Loggers.describe(request) + " => " + "Unexpected error: ";
+            Loggers.OPERATION.log(java.util.logging.Level.SEVERE, message, e);
             sendJsonError(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         }
     }

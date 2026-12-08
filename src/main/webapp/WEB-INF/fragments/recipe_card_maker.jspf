@@ -48,7 +48,6 @@
 			let publicationDateBadgePill = document.createElement("span");
 			publicationDateBadgePill.classList.add("badge-pill");
 			publicationDateBadgePill.textContent=timeAgo;
-			recipeBadges.append(cookingTimeBadgePill);
 			recipeBadges.append(publicationDateBadgePill);
 			recipeImageContainer.append(recipeBadges);
 	    	recipeCard.append(recipeImageContainer);
@@ -186,9 +185,9 @@
 	async function loadRecipeStrip(containerId, authorIds, sortOptions, sessionUserId, cardOptions, bookmarkedOnly = false, limit = null) {
 		let recipes = await fetchRecipes("", sortOptions,
 			{ "Ingredient": [], "Appliance": [], "Author": authorIds, "Cuisine": [], "Dish Type": [], "Dietary Restriction": [], "Course": [] },
-			{ "Ingredient": 0, "Appliance": 0 },
+			{ "Ingredient": 0 },
 			{ "Bookmarks": {}, "Cooking Time": {}, "Ratings": {}, "Reviews": {} },
-			{ "Ai Generated Description": true, "Ai Generated Appliances": true, "Ai Generated Cuisines": true, 
+			{ "Ai Generated Description": true, "Ai Generated Ingredients": true, "Ai Generated Appliances": true, "Ai Generated Cuisines": true, 
 			  "Ai Generated Dish Types": true, "Ai Generated Cooking Minutes": true, "Ai Generated Courses": true, "Bookmarked Only": bookmarkedOnly });
 		if (limit) recipes = recipes.slice(0, limit);
 		await renderRecipeCards(containerId, recipes, sessionUserId, cardOptions);
@@ -235,7 +234,7 @@
 		self.append(bookmarkImage);
 	}
 	
-    bookmarkTimeout = null;
+    let bookmarkTimeout = null;
 	function toggleBookmark(self, recId, sideLength){
 		let url = "${pageContext.request.contextPath}/Toggle/Bookmark";
 	    clearTimeout(bookmarkTimeout);
@@ -255,7 +254,7 @@
 	        }
         	let objects = await response.json(); // Creates a JSON object
         	toggleBookmarkElement(self, objects["status"], objects["count"], sideLength);
-	    }, 10);
+	    }, 250);
 	}
 	
 	function toggleBookmarkElement(self, toggleOnBoolean, newCount, sideLength){

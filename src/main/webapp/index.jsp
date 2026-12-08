@@ -4,7 +4,6 @@
 <%@ page import="rendering.FollowDAO" %>
 
 <%@ page import="util.WebUtils" %>
-<%@ page import="util.TimeFormatter" %>
 
 <%@ page import="rendering.ReviewItem" %>
 <%@ page import="rendering.ReviewListDAO" %>
@@ -13,11 +12,8 @@
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.util.ArrayList" %>
-<%@ page import="java.time.LocalDateTime" %>
 
 <%@ include file="/WEB-INF/fragments/auth_check.jspf" %>
-<%@ include file="/WEB-INF/fragments/auth_fetch.jspf" %>
 <%@ include file="/WEB-INF/fragments/recipe_card_maker.jspf" %>
 <%@ include file="/WEB-INF/fragments/review_card_maker.jspf" %>
 
@@ -130,13 +126,12 @@
 								    <div class="vrounded-divider" style="border-color:#1F1800; height:50px; opacity:0.6;"> </div>
 		                    		<div>
 			                    		<%
-			                    		if (dbConnection != null) {
-   			                    			String sql = "SELECT DISTINCT course, course + 0 AS course_id " +
-   			                    			     		 "FROM recipes " +
-   			                    			     		 "WHERE course IS NOT NULL " +
-   			                    			     		 "ORDER BY course + 0 ASC";
+   			                    			String courseSql = "SELECT DISTINCT course, course + 0 AS course_id " +
+		   			                    			     	   "FROM recipes " +
+		   			                    			     	   "WHERE course IS NOT NULL " +
+		   			                    			     	   "ORDER BY course + 0 ASC";
    			                    			try (
-   			                    				PreparedStatement courseStatement = dbConnection.prepareStatement(sql);
+   			                    				PreparedStatement courseStatement = dbConnection.prepareStatement(courseSql);
    			                    				ResultSet courseResults = courseStatement.executeQuery()
    			                    			) {
    			                    				while(courseResults.next()){
@@ -145,16 +140,15 @@
 			                    		%>
 										    <button type="button" class="filter-panel-mini-container-2" onclick="toggleBasicFilter(this, 'Course', <%=courseId%>)">
 										        <h2 class="mini-text" style="color:#1F1800; font-size: 0.75rem;  font-weight: bold;">
-										            <%=courseName%>
+										            <%=WebUtils.esc(courseName)%>
 										        </h2>
 										    </button>
 										<%
 												}
 		                    				}
 				     					   	catch (Exception error) {
-				   					    		out.println("<p>Database error: " +error.getMessage() + "</p>");
+				     					   		out.println("<p>Unable to load courses.</p>");
 				   					    	}
-		                    			}
 										%>
 			                    	</div>
 	                    		</div>
@@ -167,7 +161,7 @@
 			                    	<div class="filter-search-wrap">
 									    <div style="color: #F5F5DC" class="search-top-bar">
 									        <span class="search-icon-fixed">🔍</span>
-									        <input id="DishTypesSearch" type="text" name="search" placeholder="Search dish types..." value="<%=request.getParameter("search") != null ? WebUtils.esc(request.getParameter("search")) : ""%>">
+									        <input id="DishTypesSearch" type="text" name="search" placeholder="Search dish types...">
 									    </div>
 									    <div id="DishTypesSearchContainer" class="filter-panel-search-container"></div>
 									</div>
@@ -186,7 +180,7 @@
 			                    	<div class="filter-search-wrap">
 									    <div style="color: #F5F5DC" class="search-top-bar">
 									        <span class="search-icon-fixed">🔍</span>
-									        <input id="CuisinesSearch" type="text" name="search" placeholder="Search cuisines..." value="<%=request.getParameter("search") != null ? WebUtils.esc(request.getParameter("search")) : ""%>">
+									        <input id="CuisinesSearch" type="text" name="search" placeholder="Search cuisines..." >
 									    </div>
 									    <div id="CuisinesSearchContainer" class="filter-panel-search-container"></div>
 									</div>
@@ -203,6 +197,8 @@
 			                    	</h2>
 			                    	<label for="AiGeneratedDescription" class="mini-text" style="color:#826300; font-size: 0.8rem;">AI Gen Description</label>
 	   								<input type="checkbox" name="AiGeneratedDescription" id="AiGeneratedDescription" checked/><br>
+	   								<label for="AiGeneratedIngredients" class="mini-text" style="color:#826300; font-size: 0.8rem;">AI Gen Ingredients</label>
+									<input type="checkbox" name="AiGeneratedIngredients" id="AiGeneratedIngredients" checked/><br>
 	   								<label for="AiGeneratedAppliances" class="mini-text" style="color:#826300; font-size: 0.8rem;">AI Gen Appliances</label>
 			                    	<input type="checkbox" name="AiGeneratedAppliances" id="AiGeneratedAppliances" checked/><br>
 			                    	<label for="AiGeneratedCuisines" class="mini-text" style="color:#826300; font-size: 0.8rem;">AI Gen Cuisine Tags</label>
@@ -223,12 +219,11 @@
 			                    	</h2>
 			                    	<div class="filter-panel-container">
 			                    		<%
-			                    		if (dbConnection != null) {
-   				       						String sql = "SELECT dietary_restriction_id, dietary_restriction_name " +
-	     					    						 "FROM dietary_restrictions " +
-			     					    				 "ORDER BY dietary_restriction_name ASC";
+   				       						String restrictionSql = "SELECT dietary_restriction_id, dietary_restriction_name " +
+	     					    						 			"FROM dietary_restrictions " +
+			     					    				 			"ORDER BY dietary_restriction_name ASC";
    				     					    try (
-   				     	                        PreparedStatement statement = dbConnection.prepareStatement(sql);
+   				     	                        PreparedStatement statement = dbConnection.prepareStatement(restrictionSql);
    				                                ResultSet dietaryRestrictions = statement.executeQuery()
    				                            ) {
    				     					    	while(dietaryRestrictions.next()){
@@ -237,16 +232,15 @@
 			                    		%>
 			                    			<button type="button" class="mini-container-toggleable" style="cursor:pointer; justify-content: center; align-items: center;" onclick="toggleBasicFilter(this, 'Dietary Restriction', <%=dietaryRestrictionId%> )">
 			                    				<h2 class="mini-text" style="color:#1F1800; font-size: 1rem;">
-												<%=dietaryRestrictionName%>
+												<%=WebUtils.esc(dietaryRestrictionName)%>
 						                    	</h2>
 			                    			</button>
 			                    		<%
 			                    				}
 		                    				}
 				     					   	catch (Exception error) {
-				   					    		out.println("<p>Database error: " +error.getMessage() + "</p>");
+				     					   		out.println("<p>Unable to load dietary restrictions.</p>");
 				   					    	}
-		                    			}
 			                    		%>
 									</div>
 	                    		</div>
@@ -341,7 +335,7 @@
 	                      	<div class="filter-search-wrap">
 							    <div style="color: #F5F5DC" class="search-top-bar">
 							        <span class="search-icon-fixed">🔍</span>
-							        <input id="IngredientsSearch" type="text" name="search" placeholder="Search ingredients..." value="<%=request.getParameter("search") != null ? WebUtils.esc(request.getParameter("search")) : ""%>">
+							        <input id="IngredientsSearch" type="text" name="search" placeholder="Search ingredients..." >
 							    </div>
 							    <div id="IngredientsSearchContainer" class="filter-panel-search-container"></div>
 							</div>
@@ -368,7 +362,7 @@
 	                       	<div class="filter-search-wrap">
 							    <div style="color: #F5F5DC" class="search-top-bar">
 							        <span class="search-icon-fixed">🔍</span>
-							        <input id="AppliancesSearch" type="text" name="search" placeholder="Search appliances..." value="<%=request.getParameter("search") != null ? WebUtils.esc(request.getParameter("search")) : ""%>">
+							        <input id="AppliancesSearch" type="text" name="search" placeholder="Search appliances..." >
 							    </div>
 							    <div id="AppliancesSearchContainer" class="filter-panel-search-container"></div>
 							</div>
@@ -388,7 +382,7 @@
 	                       	<div class="filter-search-wrap">
 							    <div style="color: #F5F5DC" class="search-top-bar">
 							        <span class="search-icon-fixed">🔍</span>
-							        <input id="AuthorsSearch" type="text" name="search" placeholder="Search authors..." value="<%=request.getParameter("search") != null ? WebUtils.esc(request.getParameter("search")) : ""%>">
+							        <input id="AuthorsSearch" type="text" name="search" placeholder="Search authors..." >
 							    </div>
 							    <div id="AuthorsSearchContainer" class="filter-panel-search-container"></div>
 							</div>
@@ -433,7 +427,7 @@
 							    n => "Recipe may be missing up to " + n + " of my selected ingredients");
 	
 						const options = new Map();
-						for (let key of ["Ai Generated Description", "Ai Generated Appliances", "Ai Generated Cuisines", "Ai Generated Dish Types", "Ai Generated Cooking Minutes", "Ai Generated Courses"]){
+						for (let key of ["Ai Generated Description", "Ai Generated Ingredients", "Ai Generated Appliances", "Ai Generated Cuisines", "Ai Generated Dish Types", "Ai Generated Cooking Minutes", "Ai Generated Courses"]){
 							options.set(key, true);
 						}
 						
@@ -463,6 +457,7 @@
 						addRangeListener("ReviewsMinRange", "ReviewsMaxRange", "Reviews");
 						
 						addCheckListener("AiGeneratedDescription", "Ai Generated Description");
+						addCheckListener("AiGeneratedIngredients", "Ai Generated Ingredients");
 						addCheckListener("AiGeneratedAppliances", "Ai Generated Appliances");
 						addCheckListener("AiGeneratedCuisines", "Ai Generated Cuisines");
 						addCheckListener("AiGeneratedDishTypes", "Ai Generated Dish Types");
@@ -582,7 +577,7 @@
 						    }
 						}
 				
-					    recipeSearchTimeout = null;
+					    let recipeSearchTimeout = null;
 					    
 					    async function searchRecipes(searchBarId){
 						    clearTimeout(recipeSearchTimeout);
@@ -591,7 +586,7 @@
 						        addResults(await fetchRecipes(searchTerm, activeSortOptions(),
 						            Object.fromEntries(filterIds), Object.fromEntries(tolerances),
 						            Object.fromEntries(ranges), Object.fromEntries(options)));
-						    }, 10);
+						    }, 250);
 						}
 											
 						function addResults(objects){
@@ -632,7 +627,6 @@
 					</div>
 	               <div id="followedScrollRow" class="preview-row"></div>
 					<%
-					if (dbConnection != null) {
 					    List<Integer> followedIds = FollowDAO.findFollowingIds(sessionUserId, dbConnection);
 					    if (!followedIds.isEmpty()) {
 					%>
@@ -642,7 +636,6 @@
 					    </script>
 					<%
 					    }
-					}
 					%>
 	           </section>
 	
@@ -657,7 +650,6 @@
 		           </div>
 					<div id="reviewsScrollRow" class="preview-row"></div>
 					<%
-					if (dbConnection != null) {
 					    List<ReviewItem> reviews = ReviewListDAO.findByRecipeAuthorId(sessionUserId, 4, dbConnection, sessionUserTimezone);
 					    if (!reviews.isEmpty()) {
 					%>
@@ -681,7 +673,6 @@
 					    </script>
 					<%
 					    }
-					}
 					%>
 	           </section>
 	
@@ -912,7 +903,7 @@
 			    if (items.length === 0) return false;      // keep their picks if Genie found nothing
 			    clearFilters(type, c.chosen);              // wipe existing selections
 			    for (const it of items) {
-			        addFromSearch(c.search, null, it.id, it.name, it.image, type, c.chosen, c.results);
+			        addFromSearch(c.search, it.id, it.name, it.image, type, c.chosen, c.results);
 			    }
 			    return true;
 			}
@@ -936,13 +927,13 @@
 			        applianceIds: filterIds.get('Appliance'),
 			        cuisineIds: filterIds.get('Cuisine'),
 			        dishTypeIds: filterIds.get('Dish Type'),
-			        aiFill: [...aiPicked].filter(f => f !== 'ingredients') // no ai_gen column for ingredients
+			        aiFill: [...aiPicked]
 			    };
 			
 			    const submit = e.target.querySelector('button[type=submit]');
 			    submit.disabled = true;
 			    setStatus('Creating your recipe...');
-			    const res = await fetch(shareCtx + '/Recipes/Create', {
+			    const res = await authFetch(shareCtx + '/Recipes/Create', {
 			        method: 'POST',
 			        headers: { 'Content-Type': 'application/json' },
 			        body: JSON.stringify(body)

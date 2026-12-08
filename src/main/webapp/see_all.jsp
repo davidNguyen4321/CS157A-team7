@@ -12,7 +12,6 @@
 <%@ page import="java.util.List" %>
 
 <%@ include file="/WEB-INF/fragments/auth_check.jspf" %>
-<%@ include file="/WEB-INF/fragments/auth_fetch.jspf" %>
 <%@ include file="/WEB-INF/fragments/recipe_card_maker.jspf" %>
 
 <%
@@ -151,7 +150,7 @@
                     	<% } else { %>
                     		<img class="mini-pic" src="<%= ctx %>/images/users/user-placeholder.png" alt="Author photo">
 						<% } %>
-                    	<% if (WebUtils.esc(review.reviewerName) != null && !WebUtils.esc(review.reviewerName).trim().isEmpty()) { %>
+                    	<% if (!WebUtils.esc(review.reviewerName).trim().isEmpty()) { %>
 							<span class="author-name"><%=WebUtils.esc(review.reviewerName)%></span>
                     	<% } else { %>
                     		<span class="author-name">Anonymous</span>

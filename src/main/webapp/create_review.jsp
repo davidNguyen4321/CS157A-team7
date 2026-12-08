@@ -54,7 +54,6 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/index.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/create_review.css">
 </head>
-</head>
 
 <body>
 
@@ -153,6 +152,9 @@
                 }
             );
 
+            if (response.status === 409) {
+                throw new Error("You've already reviewed this recipe.");
+            }
             if (!response.ok) {
                 throw new Error("Review could not be created.");
             }

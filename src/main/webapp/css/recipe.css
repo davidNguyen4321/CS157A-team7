@@ -39,8 +39,7 @@
     color: var(--muted-foreground);
 }
 
-.recipe-author img,
-.reviewer-image {
+.recipe-author img {
     width: 42px;
     height: 42px;
     border-radius: 50%;

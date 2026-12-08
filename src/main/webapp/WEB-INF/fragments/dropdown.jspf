@@ -14,7 +14,7 @@
 			    	else{
 			        	removeFilterPanelSearchResults(panelSearchContainerId);
 			    	}
-			    }, 10);
+			    }, 250);
 		});
 	}
 	
@@ -45,7 +45,7 @@
 	function removeFilterPanelSearchResults(panelSearchContainerId){ //clear results to make way for an updated version
           	let panel = document.getElementById(panelSearchContainerId);
 		let FPSRs = panel.querySelectorAll('.filter-panel-search-autocomplete');
-		for (FPSR of FPSRs){
+		for (const FPSR of FPSRs) {
 			FPSR.remove();
 		}
 	}
@@ -89,10 +89,10 @@
 	                newElement.append(newPic);
 	            }
 	            
-	            newElement.setAttribute('onclick', "addFromSearch('"+ searchId +"', this, " + id + ", '" + name + "', " + (effectiveImage ? "'" + effectiveImage + "'" : "null") + ", '" + type + "', '" + panelContainerId + "', '"+panelSearchContainerId+"');");
+	            newElement.addEventListener('click', () => addFromSearch(searchId, newElement, id, name, effectiveImage || null, type, panelContainerId, panelSearchContainerId));
 	        } else {
 	            // The "image" key doesn't exist at all for this servlet
-	            newElement.setAttribute('onclick', "addFromSearch('"+ searchId +"', this, " + id + ", '" + name + "', null, '" + type + "', '" + panelContainerId + "', '"+ panelSearchContainerId+"');");
+	        	newElement.addEventListener('click', () => addFromSearch(searchId, newElement, id, name, null, type, panelContainerId, panelSearchContainerId));
 	        }
            	
            	//the text element
@@ -106,7 +106,7 @@
            }
 	}
 	
-	function addFromSearch(searchId, self, id, name, image, type, panelContainerId, panelSearchContainerId){	
+	function addFromSearch(searchId, id, name, image, type, panelContainerId, panelSearchContainerId){	
 		// the base element
           	let filter = document.createElement("button");
           	filter.classList.add("mini-container");

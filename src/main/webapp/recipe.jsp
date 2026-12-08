@@ -238,25 +238,6 @@ int recipeId;
         </p>
     </section>
 
-	<script>
-	function applySmartCrop(img) {
-	    const maxCrop = 0.30;
-	    
-	    const naturalRatio = img.naturalWidth / img.naturalHeight;
-	    const fullyScaledHeight = img.clientWidth / naturalRatio;
-	    
-	    const choppedHeight = fullyScaledHeight - 400;
-	    const cropPercentage = choppedHeight > 0 ? (choppedHeight / fullyScaledHeight) : 0;
-	    
-	    if (cropPercentage > maxCrop) {
-	        img.style.objectFit = 'contain';
-	        img.style.backgroundColor = '#f8f9fa';
-	    } else {
-	        img.style.objectFit = 'cover';
-	    }
-	}
-	</script>
-
     <section class="recipe-section">
         <div class="section-header-row">
             <h2>Reviews</h2>
@@ -291,11 +272,11 @@ int recipeId;
                         <%=WebUtils.escJS(review.name)%>,
                         <%=WebUtils.escJS(review.description)%>,
                         <%=review.rating%>,
-                        <%=review.reviewImagePath != null ? WebUtils.escJS(review.reviewImagePath) : "null"%>,
+                        <%=WebUtils.escJS(review.reviewImagePath)%>,
                         <%=WebUtils.escJS(review.timeAgo)%>,
                         <%=review.reviewerId%>,
-                        <%=review.reviewerName != null ? WebUtils.escJS(review.reviewerName) : "null"%>,
-                        <%=review.reviewerImagePath != null ? WebUtils.escJS(review.reviewerImagePath) : "null"%>,
+                        <%=WebUtils.escJS(review.reviewerName)%>,
+                        <%=WebUtils.escJS(review.reviewerImagePath)%>,
                         true,
                         "${pageContext.request.contextPath}",
                         true

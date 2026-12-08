@@ -1,4 +1,4 @@
-package servlet.share;
+	package servlet.share;
 
 import java.io.IOException;
 import java.util.List;
@@ -32,7 +32,7 @@ public class RecipeSuggestRequest {
         this.ingredientIds = ParamSecurity.idList("ingredientIds", b.ingredientIds, 0, 100);
         this.field = ParamSecurity.requireText("field", b.field, 20);
 
-        if (field != null && !ParamSecurity.isField(field)) {
+        if (!ParamSecurity.isField(field)) {
         	throw new ServletParamException(HttpServletResponse.SC_BAD_REQUEST, "invalid field " + field);
         }
     }

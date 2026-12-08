@@ -12,7 +12,6 @@
 }
 
 .reviews-grid,
-.recipes-grid,
 .profile-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -20,37 +19,13 @@
     align-items: start;
 }
 
-.profile-grid .search-recipe-card {
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-}
-
-@media (max-width: 900px) {
-    .reviews-grid,
-    .recipes-grid,
-    .profile-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
-    .reviews-grid,
-    .recipes-grid,
-    .profile-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.review-card-link,
-.recipe-card-link {
+.review-card-link {
     display: block;
     color: inherit;
     text-decoration: none;
 }
 
-.full-review-card,
-.full-recipe-card {
+.full-review-card {
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -64,14 +39,32 @@
                 box-shadow 0.2s ease;
 }
 
-.review-card-link:hover .full-review-card,
-.recipe-card-link:hover .full-recipe-card {
+.review-card-link:hover .full-review-card {
     transform: translateY(-4px);
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
 }
 
-.full-review-image,
-.full-recipe-image {
+.profile-grid .search-recipe-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    .reviews-grid,
+    .profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .reviews-grid,
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.full-review-image {
     width: 100%;
     height: 180px;
     object-fit: cover;
@@ -79,20 +72,17 @@
     margin-bottom: 16px;
 }
 
-.full-review-title,
-.full-recipe-title {
+.full-review-title {
     font-size: 22px;
     margin: 0 0 10px;
 }
 
-.full-review-description,
-.full-recipe-description {
+.full-review-description {
     line-height: 1.6;
     margin: 12px 0;
 }
 
-.full-review-footer,
-.full-recipe-footer {
+.full-review-footer {
     display: flex;
     justify-content: space-between;
     gap: 12px;
