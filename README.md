@@ -1,6 +1,6 @@
 # CS157A-team7
 
-## Setup Instrutions
+## Setup Instructions
 
 Follow the steps below in order to get the project running.
 > **DO NOT create a new Dynamic Web Project.** Clone this repo and import it as described below. Project settings are already in the repo.
