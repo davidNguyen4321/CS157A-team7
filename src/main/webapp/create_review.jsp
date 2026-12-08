@@ -155,6 +155,9 @@
             if (response.status === 409) {
                 throw new Error("You've already reviewed this recipe.");
             }
+            if (response.status === 403) {
+                throw new Error("You can't review your own recipe.");
+            }
             if (!response.ok) {
                 throw new Error("Review could not be created.");
             }

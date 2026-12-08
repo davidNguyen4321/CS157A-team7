@@ -846,6 +846,8 @@
 			    ingredientRows.set(id, { amount, unit, row });
 			}
 			
+			el('shareMinutes').addEventListener('wheel', e => e.preventDefault(), { passive: false });
+			
 			// Typing in these fields means they're no longer Genie's value
 			for (const [field, id] of [['description', 'shareDescription'], ['totalMinutes', 'shareMinutes'], ['course', 'shareCourse']]) {
 			    el(id).addEventListener('input', () => aiPicked.delete(field));
