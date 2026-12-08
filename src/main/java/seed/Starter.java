@@ -210,6 +210,7 @@ public class Starter {
 				    snapshot_total_minutes INT NULL,
 				    snapshot_course ENUM('Main Course', 'Appetizer / Side', 'Dessert') NULL,
 				    snapshot_ai_gen_description BOOLEAN NOT NULL,
+				    snapshot_ai_gen_ingredients BOOLEAN NOT NULL,
 				    snapshot_ai_gen_appliances BOOLEAN NOT NULL,
 				    snapshot_ai_gen_cuisines BOOLEAN NOT NULL,
 				    snapshot_ai_gen_dish_types BOOLEAN NOT NULL,

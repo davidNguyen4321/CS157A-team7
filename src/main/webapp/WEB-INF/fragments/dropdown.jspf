@@ -89,10 +89,10 @@
 	                newElement.append(newPic);
 	            }
 	            
-	            newElement.addEventListener('click', () => addFromSearch(searchId, newElement, id, name, effectiveImage || null, type, panelContainerId, panelSearchContainerId));
+	            newElement.addEventListener('click', () => addFromSearch(searchId, id, name, effectiveImage || null, type, panelContainerId, panelSearchContainerId));
 	        } else {
 	            // The "image" key doesn't exist at all for this servlet
-	        	newElement.addEventListener('click', () => addFromSearch(searchId, newElement, id, name, null, type, panelContainerId, panelSearchContainerId));
+	        	newElement.addEventListener('click', () => addFromSearch(searchId, id, name, null, type, panelContainerId, panelSearchContainerId));
 	        }
            	
            	//the text element
