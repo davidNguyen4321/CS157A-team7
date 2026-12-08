@@ -2,8 +2,12 @@
 
 ## Setup Instructions
 
-Follow the steps below in order to get the project running.
-> **DO NOT create a new Dynamic Web Project.** Clone this repo and import it as described below. Project settings are already in the repo.
+Follow the steps below in order to get the project running
+> **DO NOT create a new Dynamic Web Project.** Clone this repo and import it as described below. Project settings are already in the repo
+- MySQL must be running on localhost:3306, and the app connects as root
+- Password for root can't have spaces (Starter reads only up to the first space)
+- Answering yes to reset drops all tables before recreating them
+- Answering yes to repopulate empties all tables before repopulating them
 
 ### 1. Installation
 
@@ -27,20 +31,20 @@ Follow the steps below in order to get the project running.
 1. Go to File -> Import -> Git -> Projects from Git → Click Next -> Select Clone URI -> Click Next
 2. Paste `https://github.com/davidNguyen4321/CS157A-team7.git` into the URI -> Click Next
 4. Select the `main` branch -> Click Next -> Select a folder to clone into -> Click Next
-5. Import existing Eclipse projects -> Click Next -> Tick the project -> Click Finish.
+5. Import existing Eclipse projects -> Click Next -> Tick the project -> Click Finish
 
-### 5. Create and fill the tables (one time)
+### 4. Create and fill the tables (one time)
 
-1. Right-click seed/Starter.java and choose Run As → Java Application.
-2. In the Console, enter your MySQL root password.
-3. Answer yes to both questions (reset and repopulate).
+1. Right-click seed/Starter.java and choose Run As → Java Application
+2. In the Console, enter your MySQL root password
+3. Answer yes to both questions (reset and repopulate)
 
-### 6. Create the server and set the environment variables
+### 5. Create the server and set the environment variables
 
-1. Go to Window → Show View → Other → Server → Servers.
-2. Right-click in the Servers view and choose New → Server.
-3. Pick your Apache Tomcat version and the RecipeGenie Tomcat runtime -> click Finish.
-4. Double-click the new server, then click Open launch configuration.
+1. Go to Window → Show View → Other → Server → Servers
+2. Right-click in the Servers view and choose New → Server
+3. Pick your Apache Tomcat version and the RecipeGenie Tomcat runtime -> click Finish
+4. Double-click the new server, then click Open launch configuration
 5. On the Environment tab, click Add (or New) for each variable:
 
 | Name | Value |
@@ -48,15 +52,15 @@ Follow the steps below in order to get the project running.
 | `RG_DB_PASSWORD` | Your MySQL root password |
 | `GEMINI_API_KEY` | A Gemini API key from https://aistudio.google.com/apikey |
 
-6. Click Apply, then OK.
+6. Click Apply, then OK
 
-### 7. Run
+### 6. Run
 
-1. Right-click the project and choose Run As → Run on Server, then select the server you created.
+1. Right-click the project and choose Run As → Run on Server, then select the server you created
 2. If the browser does not open, go to http://localhost:8080/RecipeGenie/
-3. Log in with sample accounts or create your own (for security, can only create user accounts, not admin accounts)
+3. Log in with a sample account or create your own. New accounts are always regular users, for security
 
-| Name | Role | Password |
+| Username | Role | Password |
 |---|---|---|
 | `Jeremy Lin` | Admin | JeremyLin |
 | `Grill Boss` | User | GrillBoss |
