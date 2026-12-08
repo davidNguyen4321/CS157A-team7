@@ -166,7 +166,7 @@ if (!available) {
             { "Publication Date": "descending" },
             <%=sessionUserId%>,
             { showUser: false },
-            false
+            false, 3
         ).then(recipes => {
             if (recipes.length === 0) {
                 document.getElementById("recipeGrid").innerHTML = "<p>No recipes yet.</p>";
