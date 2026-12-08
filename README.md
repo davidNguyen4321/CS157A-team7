@@ -1,31 +1,62 @@
 # CS157A-team7
 
-## Instructions for Collaborators
+## Setup Instrutions
 
-Follow these steps to get the project running and to share your changes with the team.
+Follow the steps below in order to get the project running.
+> **DO NOT create a new Dynamic Web Project.** Clone this repo and import it as described below. Project settings are already in the repo.
 
-> **Do not create a new Dynamic Web Project.** Clone this repo and import it as described below, since the project settings are already in the repo.
+### 1. Installation
 
-### 1. Clone and import (one time)
+1. Install JDK 21 or newer (version 25.0.5.1 recommended)
+2. Go to https://www.eclipse.org/downloads/packages/ and download Eclipse IDE for Enterprise Java and Web Developers
+3. Go to https://tomcat.apache.org/ and download Tomcat 10.1 or 11 (10.0 and older will not work)
+4. Install MySQL 8.4 or newer (version 26.7.0 recommended)
+5. Install MySQL Workbench (our team used version 8.0)
 
-1. In Eclipse, go to **File → Import → Git → Projects from Git → Clone URI**, then click Next.
-2. Paste the repo URL: `https://github.com/davidNguyen4321/CS157A-team7.git`. If it asks for a login, sign in with your GitHub account.
-3. Select the `main` branch, then choose a folder to clone into (preferably not inside another Eclipse project).
-4. Choose **Import existing Eclipse projects**, tick the project, and click **Finish**.
+### 2. Setup
 
-### 2. Run it
+1. Run `CREATE SCHEMA recipegenie` on the workbench or the MySQL command line
+2. Go to Window -> Preferences (Mac: Eclipse -> Settings) -> Java -> Installed JREs
+3. Add and check the installed version of your JRE, apply and close
+4. Go to Window -> Preferences (Mac: Eclipse -> Settings) -> Server -> Runtime Environments
+5. Click Add -> Choose the installed Apache Tomcat version -> Click Next
+6. Set name to `RecipeGenie Tomcat`, select the Tomcat folder from your directory, apply and close
 
-1. Right-click the project and choose **Run As → Run on Server**, then pick your Tomcat.
-2. If the project shows red errors, open **Properties → Java Build Path** (or **Targeted Runtimes**) and select your own Tomcat runtime. A runtime name mismatch is the usual cause.
-3. After verifying that your Tomcat server can run, navigate to the menu bar and go to **Window → Show View → Other**
-4. Search and select servers.
-5. Double click your Tomcat server to open the server overview menu.
-6. Press "Open launch configuration" and go to the environment tab.
-7. Look for a row with the name "RG_DB_PASSWORD" and enter your MYSQL password as the value. If it does not exist, create a new variable called "RG_DB_PASSWORD" with your password by clicking "New" then "Apply".
-8. After pressing OK, restart the server. Now, when you start your Apache Tomcat server, you will automatically connect to the MySQL database.
+### 3. Clone and import (one time)
 
-### 3. Every time after that
+1. Go to File -> Import -> Git -> Projects from Git → Click Next -> Select Clone URI -> Click Next
+2. Paste `https://github.com/davidNguyen4321/CS157A-team7.git` into the URI -> Click Next
+4. Select the `main` branch -> Click Next -> Select a folder to clone into -> Click Next
+5. Import existing Eclipse projects -> Click Next -> Tick the project -> Click Finish.
 
-1. **Pull first:** right-click the project, then **Team → Pull**.
-2. Make your changes.
-3. **Commit and push:** right-click the project, then **Team → Commit...**, write a message, and click **Commit and Push**.
+### 5. Create and fill the tables (one time)
+
+1. Right-click seed/Starter.java and choose Run As → Java Application.
+2. In the Console, enter your MySQL root password.
+3. Answer yes to both questions (reset and repopulate).
+
+### 6. Create the server and set the environment variables
+
+1. Go to Window → Show View → Other → Server → Servers.
+2. Right-click in the Servers view and choose New → Server.
+3. Pick your Apache Tomcat version and the RecipeGenie Tomcat runtime -> click Finish.
+4. Double-click the new server, then click Open launch configuration.
+5. On the Environment tab, click Add (or New) for each variable:
+
+| Name | Value |
+|---|---|
+| `RG_DB_PASSWORD` | Your MySQL root password |
+| `GEMINI_API_KEY` | A Gemini API key from https://aistudio.google.com/apikey |
+
+6. Click Apply, then OK.
+
+### 7. Run
+
+1. Right-click the project and choose Run As → Run on Server, then select the server you created.
+2. If the browser does not open, go to http://localhost:8080/RecipeGenie/
+3. Log in with sample accounts or create your own (for security, can only create user accounts, not admin accounts)
+
+| Name | Role | Password |
+|---|---|---|
+| `Jeremy Lin` | Admin | JeremyLin |
+| `Grill Boss` | User | GrillBoss |
