@@ -18,7 +18,7 @@ public class DropdownRequest {
 
     public DropdownRequest(Map<String, String> parameterMap) throws IOException {        
         this.searchTerm = ParamSecurity.getCleanSearch(parameterMap.get("searchTerm"));
-        
+        ParamSecurity.requireNotEmpty("searchTerm", this.searchTerm);
         List<Integer> raw = mapper.readValue(parameterMap.get("excludeArray"), new TypeReference<List<Integer>>() {});
         ParamSecurity.requireNotNull("excludeArray", raw);
         this.excludeList = ParamSecurity.idList("excludeArray", raw, 0, 1000);
