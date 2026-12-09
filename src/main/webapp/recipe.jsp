@@ -279,6 +279,7 @@ int recipeId;
                         <%=WebUtils.escJS(review.reviewerImagePath)%>,
                         true,
                         "${pageContext.request.contextPath}",
+                        true,
                         true
                     );
                 </script>

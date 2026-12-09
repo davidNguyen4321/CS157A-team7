@@ -11,7 +11,7 @@ function createElementWithClass(tag, className, textContent) {
 async function addReviewCard(containerId, recipeId, recipeName,
         reviewDescription, rating, reviewImagePath, timeAgo,
         reviewerId, userName, userImagePath, showUser, contextPath,
-        fullText = false) {
+        fullText = false, linkToProfile = false) {
     contextPath = contextPath || "";
         
     const container = document.getElementById(containerId);
@@ -21,9 +21,11 @@ async function addReviewCard(containerId, recipeId, recipeName,
 
     const reviewCard = createElementWithClass("article", "review-card");
     reviewCard.style.cursor = "pointer";
-
+    
     reviewCard.onclick = function() {
-        window.location.href = "recipe.jsp?recipeId=" + recipeId;
+        window.location.href = linkToProfile
+            ? "profile.jsp?id=" + reviewerId
+            : "recipe.jsp?recipeId=" + recipeId;
     };
 
     const hasReviewImage = reviewImagePath && reviewImagePath.trim() !== "";
