@@ -33,6 +33,7 @@ public class DropdownDAO {
 
     public ArrayList<DropdownItem> search(TableConfig config, DropdownRequest requestInfo, Connection dbConnection) {
         String searchTerm = requestInfo.getSearchTerm();
+        if (searchTerm.isEmpty()) return new ArrayList<>();
         List<Integer> excludeList = requestInfo.getExcludeList();
         
         SqlBuilder sb = selectFrom(config);
