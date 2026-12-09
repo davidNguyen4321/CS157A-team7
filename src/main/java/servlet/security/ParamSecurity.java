@@ -141,7 +141,7 @@ public class ParamSecurity {
 
     public static String getCleanSearch(String rawString) {
     	requireMax("searchTerm", rawString.length(), 100);
-    	return rawString.replace("\\", "").replaceAll("[%_]", "").trim();
+    	return rawString.trim().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
     
     public static boolean isCourse(String s) { return COURSES.contains(s); }
