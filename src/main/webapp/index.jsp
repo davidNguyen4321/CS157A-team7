@@ -959,7 +959,6 @@
            	  <section>
            	    <h2 class="section-title">Manage</h2>
            	    <p class="section-subtitle">Add or remove ingredients, appliances, cuisines, dish types, and dietary restrictions</p>
-           	    <p id="manageStatus" class="mini-text" role="status"></p>
 
            	    <% String[][] manageTypes = {
 			     {"Ingredient","Ingredients","ingredient","Ingredients"},
@@ -993,18 +992,19 @@
            	<script>
            	const ctx = '${pageContext.request.contextPath}';
            	const filterIds = new Map();   // dropdown.jspf reads this global
-           	const status = msg => document.getElementById('manageStatus').textContent = msg;
+           	const status = msg => alert(msg);
 
            	document.querySelectorAll('.share-field[data-type]').forEach(box => {
            	    const type = box.dataset.type, p = box.dataset.path;
+           	    const table = box.querySelector('h3').textContent;
            	    filterIds.set(type, []);
            	    addDropdownListener(p + 'Search', type, p + 'SearchContainer', p + 'Container', ctx + '/Dropdown/' + p + '?');
 
-           	    async function call(action, body, okMsg) {
+           	    async function call(action, body, okMsg, label) {
            	        const res = await authFetch(ctx + '/Manage/' + p + '/' + action, {
            	            method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
            	        if (res.status === 403) return status('Admins only.');
-           	        if (res.status === 409) return status('That name already exists.');
+           	        if (res.status === 409) return status('"' + label + '" already exists in ' + table + '.');
            	        if (!res.ok) return status('Something went wrong.');
            	        status(okMsg);
            	        return true;
@@ -1013,14 +1013,15 @@
            	    box.querySelector('.manage-add').addEventListener('submit', async e => {
            	        e.preventDefault();
            	        const [name, desc] = e.target.querySelectorAll('input');
-           	        if (await call('Add', {name: name.value, description: desc.value}, 'Added ' + name.value + '.')) e.target.reset();
+           	     	if (await call('Add', {name: name.value, description: desc.value}, 'Added "' + name.value + '" to ' + table + '.', name.value)) e.target.reset();
            	    });
 
            	    box.querySelector('.manage-delete').addEventListener('click', async () => {
            	        const ids = [...filterIds.get(type)];
            	        if (ids.length === 0) return status('Pick something to delete first.');
-           	        if (!confirm('Delete ' + ids.length + ' ' + type + '(s)? This also removes them from every recipe.')) return;
-           	        if (await call('Delete', {ids}, 'Deleted.')) clearFilters(type, p + 'Container');
+           	        const names = [...document.querySelectorAll('#' + p + 'Container .mini-text')].map(n => n.textContent);
+           	        if (!confirm('Delete ' + names.join(', ') + ' from ' + table + '? This also removes them from every recipe.')) return;
+           	        if (await call('Delete', {ids}, 'Deleted ' + names.join(', ') + ' from ' + table + '.')) clearFilters(type, p + 'Container');
            	    });
            	});
            	</script>
