@@ -855,12 +855,14 @@
 			
 			function setStatus(text) { el('shareStatus').textContent = text; }
 			
+			function notify(text) { alert(text); }
+			
 			document.querySelectorAll('[data-genie]').forEach(btn =>
 			    btn.addEventListener('click', () => askGenie(btn.dataset.genie, btn)));
 			
 			async function askGenie(field, btn) {
 			    if (!val('shareInstructions')) {
-			        setStatus('Write the instructions first so Recipe Genie has something to work from.');
+			        notify('Write the instructions first so Recipe Genie has something to work from.');
 			        return;
 			    }
 			    const label = btn.textContent;
@@ -886,9 +888,9 @@
 			        try { applied = applySuggestion(field, suggestion); } finally { applyingGenie = false; }
 			
 			        if (applied) aiPicked.add(field);
-			        else setStatus("Recipe Genie couldn't find a good pick for that, so nothing was changed.");
+			        else notify("Recipe Genie couldn't find a good pick for that, so nothing was changed.");
 			    } catch (err) {
-			        setStatus("Recipe Genie couldn't help right now. Try again in a moment.");
+			        notify("Recipe Genie couldn't help right now. Try again in a moment.");
 			    } finally {
 			        btn.disabled = false;
 			        btn.textContent = label;
@@ -917,7 +919,7 @@
 			        const r = ingredientRows.get(id);
 			        return { id, amount: r.amount.value ? Number(r.amount.value) : null, unit: r.unit.value.trim() || null };
 			    });
-			    if (ingredients.length === 0) { setStatus('Add at least one ingredient.'); return; }
+			    if (ingredients.length === 0) { notify('Add at least one ingredient.'); return; }
 			
 			    const body = {
 			        name: val('shareName'),
@@ -941,7 +943,8 @@
 			        body: JSON.stringify(body)
 			    });
 			    if (!res.ok) {
-			        setStatus('Could not create the recipe. Check the fields and try again.');
+			    	setStatus('');
+			    	notify('Could not create the recipe. Check the fields and try again.');
 			        submit.disabled = false;
 			        return;
 			    }
