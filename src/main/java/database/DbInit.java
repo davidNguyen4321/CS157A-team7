@@ -19,7 +19,7 @@ public class DbInit implements ServletContextListener {
     	try {
     		Class.forName("com.mysql.cj.jdbc.Driver");
     		
-    	    String dbUrl = "jdbc:mysql://localhost:3306/recipegenie?serverTimezone=UTC";
+    		String dbUrl = "jdbc:mysql://localhost:3306/recipegenie?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true";
     	    String dbUser = "root";
     	    String dbPassword = System.getenv("RG_DB_PASSWORD");
     	            

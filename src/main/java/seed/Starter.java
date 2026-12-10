@@ -19,7 +19,7 @@ public class Starter {
 		String password = scanner.next();
 		
 		Connection connection = DriverManager.getConnection(
-				"jdbc:mysql://localhost:3306/recipegenie?serverTimezone=UTC", 
+				"jdbc:mysql://localhost:3306/recipegenie?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true",
 				"root", 
 				password
 		);
@@ -129,7 +129,7 @@ public class Starter {
 		        	user_name VARCHAR(100) NOT NULL UNIQUE,
 		        	user_image_path VARCHAR(500) NULL,
 		        	user_description TEXT NULL,
-		        	user_active_timestamp TIMESTAMP NOT NULL DEFAULT (UTC_TIMESTAMP),
+		        	user_active_timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		        	user_remove_timestamp TIMESTAMP NULL,
 		        	user_status ENUM('Active', 'Deleted', 'Banned') NOT NULL DEFAULT 'Active',
 		        	role ENUM('User', 'Moderator', 'Admin') NOT NULL,
@@ -144,7 +144,7 @@ public class Starter {
 		            recipe_name VARCHAR(100) NOT NULL,
 		            recipe_image_path VARCHAR(500) NULL,
 		            recipe_description TEXT NULL,
-		            recipe_active_timestamp TIMESTAMP NOT NULL DEFAULT (UTC_TIMESTAMP),
+		            recipe_active_timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		            recipe_remove_timestamp TIMESTAMP NULL,
 		            recipe_status ENUM('Active', 'Deleted', 'Banned') NOT NULL DEFAULT 'Active',
 		            instructions TEXT NOT NULL,
@@ -167,7 +167,7 @@ public class Starter {
 		            review_name VARCHAR(100) NOT NULL,
 		            review_image_path VARCHAR(500) NULL,
 		            review_description TEXT NOT NULL,
-		            review_active_timestamp TIMESTAMP NOT NULL DEFAULT (UTC_TIMESTAMP),
+		            review_active_timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		            review_remove_timestamp TIMESTAMP NULL,
 		            review_status ENUM('Active', 'Deleted', 'Banned') NOT NULL DEFAULT 'Active',
 		            rating INT NOT NULL,
@@ -183,7 +183,7 @@ public class Starter {
 		        CREATE TABLE IF NOT EXISTS reports (
 				    report_id INT PRIMARY KEY AUTO_INCREMENT,
 				    report_description TEXT NULL,
-				    report_active_timestamp TIMESTAMP NOT NULL DEFAULT (UTC_TIMESTAMP),
+				    report_active_timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 				    report_status ENUM('Active', 'Approved', 'Dismissed') NOT NULL DEFAULT 'Active',
 				    reason ENUM('Spam', 'Inappropriate Content', 'Malicious Links', 'Copyright', 'Misinformation', 'Harassment', 'Scam', 'Health Concerns') NOT NULL,
 				    rejection_description TEXT NULL,
@@ -233,7 +233,7 @@ public class Starter {
 			    CREATE TABLE IF NOT EXISTS violations (
 			        violation_id INT PRIMARY KEY AUTO_INCREMENT,
 			        violation_description TEXT NOT NULL,
-			        violation_active_timestamp TIMESTAMP NOT NULL DEFAULT (UTC_TIMESTAMP),
+			        violation_active_timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			        violation_status ENUM('Active', 'Expired', 'Reversed', 'Permanent') NOT NULL,
 				    severity ENUM('Minor', 'Moderate', 'Severe') NOT NULL,
 				    suspension_status ENUM('Review', 'Recipe', 'All', 'N/A'),
@@ -248,7 +248,7 @@ public class Starter {
 		        CREATE TABLE IF NOT EXISTS appeals (
 		        	appeal_id INT PRIMARY KEY AUTO_INCREMENT,
 		        	appeal_description TEXT NOT NULL,
-		        	appeal_active_timestamp TIMESTAMP NOT NULL DEFAULT (UTC_TIMESTAMP),
+		        	appeal_active_timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		        	appeal_status ENUM ('Active', 'Approved', 'Dismissed') NOT NULL DEFAULT 'Active',
 		        	decision_description TEXT NULL,
 		        	resolved_timestamp TIMESTAMP NULL,
