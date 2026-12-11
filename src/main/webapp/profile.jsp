@@ -27,7 +27,11 @@ int profileId;
     String sessionUserTimezone = (String) session.getAttribute("userTimezone");
     Connection con = DbAccess.getConnection();
     UserDAO.User profile;
-    try { profile = UserDAO.findById(profileId); }
+    List<ReviewItem> profileReviews;
+    try { 
+    		profile = UserDAO.findById(profileId);
+    		profileReviews = ReviewListDAO.findByReviewerId(profileId, 3, con, sessionUserTimezone);
+    	}
     catch (Exception e) {
         Loggers.OPERATION.log(Level.SEVERE, Loggers.describe(request) + " => Unable to load profile " + profileId, e);
         response.sendError(500, "Unable to load profile.");
@@ -194,7 +198,6 @@ if (!available) {
         </div>
         <div id="profileReviewsGrid" class="profile-grid"></div>
                 <%
-        List<ReviewItem> profileReviews = ReviewListDAO.findByReviewerId(profileId, 3, con, sessionUserTimezone);
         if (profileReviews.isEmpty()) {
         %>
             <p>No reviews yet.</p>
