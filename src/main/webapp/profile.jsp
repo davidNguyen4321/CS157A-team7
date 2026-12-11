@@ -12,6 +12,8 @@
 <%@ page import="rendering.ReviewItem" %>
 <%@ page import="rendering.ReviewListDAO" %>
 <%@ page import="java.util.List" %>
+<%@ page import="util.Loggers" %>
+<%@ page import="java.util.logging.Level" %>
 
 <%@ include file="/WEB-INF/fragments/auth_check.jspf" %>
 <%@ include file="/WEB-INF/fragments/recipe_card_maker.jspf" %>
@@ -24,7 +26,13 @@ int profileId;
     int sessionUserId = (Integer) session.getAttribute("userId");
     String sessionUserTimezone = (String) session.getAttribute("userTimezone");
     Connection con = DbAccess.getConnection();
-    UserDAO.User profile = UserDAO.findById(profileId);
+    UserDAO.User profile;
+    try { profile = UserDAO.findById(profileId); }
+    catch (Exception e) {
+        Loggers.OPERATION.log(Level.SEVERE, Loggers.describe(request) + " => Unable to load profile " + profileId, e);
+        response.sendError(500, "Unable to load profile.");
+        return;
+    }
     boolean available = profile != null && "Active".equals(profile.status);
 %>
 <!DOCTYPE html>
